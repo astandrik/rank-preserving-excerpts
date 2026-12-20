@@ -1,0 +1,28 @@
+{
+ "oracle-input": {
+  "cases": 48,
+  "ties": 3,
+  "proper_price_ties": 47,
+  "full_price_ties": 0,
+  "delta_sum": 190,
+  "min_lattice_spacing": 67108864,
+  "min_real_spacing": 2.384185791015625e-07,
+  "max_multiplicity": 4,
+  "median_max_multiplicity": 2.0,
+  "median_joint_increment": 0.0,
+  "max_joint_increment": 7
+ },
+ "holdout-oracle": {
+  "cases": 48,
+  "ties": 2,
+  "proper_price_ties": 47,
+  "full_price_ties": 0,
+  "delta_sum": 222,
+  "min_lattice_spacing": 83886080,
+  "min_real_spacing": 2.980232238769531e-07,
+  "max_multiplicity": 4,
+  "median_max_multiplicity": 2.0,
+  "median_joint_increment": 0.0,
+  "max_joint_increment": 21
+ }
+}

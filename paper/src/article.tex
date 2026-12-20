@@ -1,0 +1,480 @@
+% First public version. The manuscript contents correspond to author revision 3.
+\documentclass[11pt,letterpaper]{article}
+\usepackage[left=1.05in,right=1.05in,top=1in,bottom=1.0in,headheight=14pt,headsep=18pt,footskip=28pt]{geometry}
+\usepackage{lmodern,booktabs,amsmath,amssymb,amsthm,graphicx,xcolor,fancyhdr,hyperref}
+\definecolor{ink}{HTML}{132C3B}
+\definecolor{accent}{HTML}{00695F}
+\definecolor{weak}{HTML}{4D616D}
+\hypersetup{colorlinks=true,linkcolor=accent,urlcolor=accent,citecolor=accent,pdftitle={Sharp Probe Bounds for Rank-Preserving Excerpts in Multi-Vector Search},pdfauthor={Anton Standrik}}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\cost}{\operatorname{cost}}
+\newcommand{\OPT}{\mathrm{OPT}}
+\newcommand{\ve}{\varepsilon}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv #1}}
+\newcommand{\heading}[1]{\par\medskip\noindent\textbf{#1}\enspace}
+\newcommand{\subcap}[1]{\par\smallskip{\footnotesize\color{weak}#1\par}\medskip}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\setlength{\parindent}{1em}
+\setlength{\parskip}{1.2pt}
+\setcounter{topnumber}{3}
+\renewcommand{\topfraction}{0.94}
+\renewcommand{\textfraction}{0.04}
+\setlength{\textfloatsep}{11pt plus 3pt minus 4pt}
+\setlength{\floatsep}{11pt plus 3pt minus 3pt}
+\setlength{\intextsep}{11pt plus 3pt minus 3pt}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{5pt}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\arraystretch}{1.13}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{weak}RANK-PRESERVING EXCERPTS IN MULTI-VECTOR SEARCH}
+\fancyhead[R]{\footnotesize\sffamily\color{weak}A. STANDRIK}
+\fancyfoot[L]{\footnotesize\sffamily\color{weak}Preprint\quad$\cdot$\quad December 2026}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\small\sffamily\color{accent}RESEARCH PREPRINT\quad $\cdot$ \quad AI TRACK\quad $\cdot$ \quad \href{https://github.com/astandrik/rank-preserving-excerpts/releases/tag/v1.0.0}{CODE AND DATA}}\par
+\vspace{9pt}
+{\fontsize{20}{23}\selectfont\bfseries\color{ink}\mbox{Sharp Probe Bounds for Rank-Preserving}\\[3pt]\mbox{Excerpts in Multi-Vector Search}\par}
+\vspace{9pt}
+{\large Anton Standrik}\par
+{\small December 2026}\par
+\end{center}
+\vspace{2pt}
+\begin{quotation}\small\noindent\textbf{Abstract.}
+We study a query with \(k\) ranked documents. Each document has excerpts of known length whose scores become available on re-encoding. We seek the shortest total presentation that keeps the ordered result list. When unseen scores may vary independently, we characterize the minimum number of score revelations that certifies an optimum. For distinct costs within each document and \(k\ge3\), the optimal deterministic competitive ratio is \(k-1\). We give a separate bound for repeated costs. On 48 follow-up questions our procedure used 5,766 of 9,406 scores against an offline minimum of 5,607. The local CPU rescoring stage took 1.67 seconds per query versus 3.50 for exhaustive individual inference and 2.94 for batches. We also measure what rank preservation costs a reader. With frozen embeddings, a 60\% budget accommodated the top-ten set on 516 of 576 SQuAD questions and the ordered list on 307. On those 307 questions, the ordered minimum reduced extractive F1 from 71.17 to 55.10. This separates an exact guarantee about the list from the evidence needed to answer a question.
+\end{quotation}
+
+\section{Introduction}
+A search system can return the right documents in the right order and still show the reader a fragment that omits the answer. Consider the first English query in the computer-science subset of ViDoRe V3~\cite{vidore}. It asks whether a Python variable name may begin with a digit. The leading page has 744 visual positions. When all ten retrieved pages may be shortened together, a minimum-area solution leaves a single position on the leading page, outside the human-marked region. The first score falls from 20.985 to 16.423. The runner-up falls from 19.293 to 16.417, so the order survives.
+
+The example exposes two decisions in retrieval systems. First, a system that stores full-document embeddings can choose a short display span. Second, a system that indexes or reuses the excerpts as standalone inputs may need to re-encode them. These operations can yield different scores. Our goal is to make the distinction testable and to price the second operation when the search must return a certified optimum.
+
+We study a fixed query and a fixed corpus snapshot. The first stage of retrieval has already run. The output constraint is useful for systems that must keep a displayed list or a downstream reranking interface stable. Systems free to drop results have other choices, which we evaluate explicitly.
+
+The main contribution is a certificate theorem for hidden compatibility between known-cost choices. We derive an offline benchmark, a matching worst-case ratio in the distinct-cost model, and an adaptive evaluator. We then separate rank feasibility, evidence inclusion, reader accuracy and measured re-encoding time. We measure excerpt cost in reader tokens or positions. A probe is one evaluation of a previously unknown excerpt score.
+
+\section{Model and optimization with known scores}
+A query has rows \(q_1,\ldots,q_m\). The document positions \(x\) can form a sequence of text tokens or a grid of image patches. In the latter case the document is a height by width by feature tensor. For frozen vectors \(v_x\) and a retained set \(A\) define
+\begin{equation}
+ s(A)=\sum_{j=1}^m \max\bigl(\{p_j\}\cup\{\langle q_j,v_x\rangle:x\in A\}\bigr).
+ \label{eq:maxsim}
+\end{equation}
+Here \(p_j\) is the best permanent prompt or special-token match, or a finite floor no larger than any match. The sum of maxima is the late-interaction score of ColBERT~\cite{colbert}, also used for visual retrieval~\cite{colpali}. In a re-encoding experiment \(s(A)\) instead comes from running the document encoder on the excerpt. It can rise or fall when a position is removed.
+
+Let the original leading documents be \(1,\ldots,k\) in order. Each has a finite menu \(X_i\) containing the full document \(f_i\). Option \(x\) has known positive integer cost \(c_i(x)\), such as the number of reader tokens. Its key is \(K_i(x)=(s_i(x),-\id_i)\), ordered lexicographically with larger better and distinct, fixed document IDs. The original keys and the best outside key \(K_{k+1}^0\) are known. All outside documents remain unchanged. The optimization problem is
+\begin{equation}
+ V=\min_{x_i\in X_i}\ \sum_{i=1}^k c_i(x_i)
+ \quad\text{subject to}\quad
+ K_1(x_1)>\cdots>K_k(x_k)>K_{k+1}^0.
+ \label{eq:target}
+\end{equation}
+The original list is feasible. The outside key is sufficient even if a selected score increases. Input lengths include every required content unit. A separate per-question overhead is reported for the reader. A set-only requirement drops all adjacent inequalities and tests each key against the outside key.
+
+\heading{Exact suffix recurrence.}
+For each suffix and cost \(t\), keep its smallest attainable leading key \(F_i(t)\), or \(+\infty\) if infeasible. Put \(F_{k+1}(0)=K_{k+1}^0\), with all other terminal costs infeasible. Then
+\begin{equation}
+ F_i(t)=\min\{K_i(x):c_i(x)\le t,\quad F_{i+1}(t-c_i(x))<K_i(x)\}.
+ \label{eq:dp}
+\end{equation}
+The minimum over the empty set is \(+\infty\). Here a lookup at an unattainable cost has value \(+\infty\). Every viable next suffix can be replaced by the one with smallest leading key at its cost. That replacement remains below the current key, and every entry in the recurrence has a realizing suffix. Induction proves the formula. Backpointers recover a witness. With budget \(B\) this takes \(O(B\sum_i |X_i|)\) operations and \(O(kB)\) space including backpointers. For a minimum over all costs, the full list supplies a finite cap. Dominated cost-key pairs can be removed when only the cheapest solution matters. We keep all reachable costs for an exact-cost comparison.
+
+Keeping the largest key per cost may fail. With threshold 3, suppose that the best single-cell choices of the first and second documents score 6 and 9. Their full scores are 11 and 9. A second one-cell choice scoring 4 in document two permits a total cost of two. Dropping that choice forces a longer solution. The two score matrices can have columns \((6,0),(0,5)\) and \((9,0),(4,0)\) with zero reserve.
+
+\heading{An alternative without a budget axis.}
+For integer scores write \(h_{k+1}=0\) and \(h_i=h_{i+1}+\mathbf1[\id_i>\id_{i+1}]\), including the outside ID. The chain becomes weakly decreasing in \(s_i-h_i\). When only the minimum is needed, maintain the cheapest suffix at each adjusted leading score. An available option of adjusted score \(z\) adds its cost to the minimum among suffix levels at most \(z\). A freely scored option can copy the successor's adjusted score. A range-minimum tree with a global offset supports the latter cost shift, or a reset when no free option exists. Compute known transitions from the previous layer before updating. Sorting the \(N\) known options and using point updates and prefix minima gives \(O(N\log(2+N))\) work when a free price per layer is supplied. A reset can use timestamps on tree nodes. The measured search uses the simpler frontier recurrence.
+
+\heading{Independent expansions.}
+For a monotone frozen score, a chosen crop in every document can be expanded independently without changing the list exactly when \(K_i(x_i)>K_{i+1}(f_{i+1})\) for each \(i<k\) and the last crop beats the outside key. Restoring only the next document proves necessity. Monotonicity proves sufficiency. This stronger requirement separates by document.
+
+\heading{Generating intervals.}
+In one score row let \(u<j<v\) be the nearest positions to the left and right with scores at least, respectively strictly above, the score at \(j\). Use out-of-range sentinels. With leftmost tie breaking, position \(j\) wins on intervals \([l,r]\) exactly for \(u<l\le j\le r<v\). Two monotone stacks find the boundaries. Add the positive part of the gain over the permanent match to this rectangle in the plane of endpoints. Four signed updates per token, accumulated across query rows and followed by one prefix scan, give all interval scores in \(O(mn+n^2)\) time for \(n\) positions. The constant reserve is added once. For a page, fixing an outer row band reduces the inner problem to intervals of columns. For a page of height \(H\) and width \(W\), update column maxima when extending each vertical band. Processing its interval table gives \(O(H^2(mW+W^2))\) arithmetic operations. We used direct band enumeration on images and cross-checked the text results with both the stack algorithm and direct interval reductions.
+
+\section{Certifying an optimum with expensive scores}
+The rest of the theory applies to any finite menus in~\eqref{eq:target}. A probe reveals the integer score of one proper option in one document. Probing has unit cost, distinct from the excerpt length \(c_i\). Full scores are free. Every unprobed score may take any integer, independently. We use the integer convention to make the treatment of ties explicit. In particular, a known suffix can always be preceded by an option whose score we are free to assign. Independence means Cartesian uncertainty, without a probability distribution. Our lower bounds apply to an evaluator given only this interface. A model-aware evaluator may have additional constraints.
+
+A \emph{certificate} for a realized table is a subset of the proper scores such that the minimum in~\eqref{eq:target} is the same in every completion. We also need a chain attaining that minimum using revealed options or full documents. The latter requirement costs nothing extra in this model, as the pessimistic completion below shows. Let \(\OPT\) be the smallest possible certificate size in hindsight.
+
+\subsection{Online bounds and an offline identity}
+For the set \(P\) of scores read so far, write
+\[
+ u_i(P)=\min\{c_i(x):x\ne f_i,\ (i,x)\notin P\},
+\]
+using \(+\infty\) for an exhausted document. Write \(U(P)\) for the minimum cost using only available scores. Let \(L(P)\) be the cheapest cost if at each document we also admit a free choice of score at price \(u_i(P)\), when finite. In the suffix recurrence the free option takes the least integer score beating the successor key. With successor \((z,-d)\), this is \(z+\mathbf1[\id_i>d]\).
+
+\begin{theorem}[Completion endpoints]\label{th:end}
+The minimum and maximum possible values of \(V\) over completions of \(P\) are \(L(P)\) and \(U(P)\). Thus \(P\) is a certificate exactly when \(L(P)=U(P)\).
+\end{theorem}
+\begin{proof}
+Any solution in a completion can replace an unseen option by the least expensive unseen option in its document, giving it the same score. This proves the lower bound. A chain realizing the relaxed value specifies at most one unseen entry per document. Its assigned scores can be realized together. In the opposite direction, every available chain survives all completions. Setting every unseen score below the outside score forces the use of available entries only. Both endpoints are attained.
+\end{proof}
+
+For the next statement, the analyst has the full realized table. For \(S\subseteq[k]\) replace each document in \(S\) by a single option of cost zero with freely chosen integer score. Other documents keep all their actual entries. Denote this minimum by \(D(S)\). In particular \(D(\varnothing)=V\). These numbers do not enter the online search.
+
+\begin{theorem}[Subset formula]\label{th:subset}
+For every observed set \(P\) in the fixed table,
+\begin{equation}
+ L(P)=\min_{S\subseteq[k]}\left\{D(S)+\sum_{i\in S}u_i(P)\right\}.
+ \label{eq:sub}
+\end{equation}
+\end{theorem}
+\begin{proof}
+Take a cheapest optimistic chain and let \(S\) consist of the positions where it uses a free score. Its other choices are available at their true scores. Their total cost is at least \(D(S)\). For the reverse inequality take a minimizing plan for \(D(S)\) with finite prices \(u_i(P)\) on \(S\). Assign a cheapest unseen entry at each such position the score of the free option. Outside \(S\), leave even the unseen values at their true scores. This gives a completion of cost at most the displayed term. Apply Theorem~\ref{th:end}.
+\end{proof}
+
+An observation set excludes all cheaper plans exactly when
+\begin{equation}
+       \sum_{i\in S}u_i(P)\ \ge\ V-D(S)\qquad(S\subseteq[k]).
+       \label{eq:cuts}
+\end{equation}
+It must also exhibit an optimum. Joint constraints matter. Consider IDs \(1,0,2\), outside score 0, and the following options written as (score, cost), with the full option first.
+\[
+\begin{array}{c|ccc}
+1&(6,6)&(6,2)&(2,3)\\
+0&(4,6)&(3,1)&(4,3)\\
+2&(2,6)&(6,1)&
+\end{array}
+\]
+The optimum costs 9 using the two cheap options of costs 2 and 1 and the last full document. Reveal those two options and the third document's cheap option. Every singleton inequality holds. For layers numbered by rank with the first layer the low bit, \(D(S)\) in mask order is \(9,7,8,1,3,1,2,0\). The joint demand for the first two layers is 8 while their hidden prices sum to 6. The two unseen entries of cost 3 can together score 8 and 7, making a chain with the last cheap option for a total of 7. Neither entry can enable a cheaper plan on its own. A fourth probe is necessary and sufficient.
+
+\subsection{Minimum disclosure in hindsight}
+Let \(T_i\) contain the distinct proper prices of document \(i\) and \(+\infty\). For \(u\in\prod_i T_i\) write \(P_{<u}\) for all proper options strictly below their respective thresholds. Let \(e(u)\) be the minimum, over true cost-\(V\) chains, of the number of their proper entries missing from \(P_{<u}\).
+
+\begin{theorem}[Price-prefix characterization]\label{th:min}
+The minimum certificate has size
+\begin{equation}
+ \OPT=\min_{u\in\prod_i T_i\ \mathrm{satisfying}\ \eqref{eq:cuts}}
+        \bigl(|P_{<u}|+e(u)\bigr),
+ \label{eq:price}
+\end{equation}
+where \(u_i\) replaces \(u_i(P)\) in~\eqref{eq:cuts}.
+\end{theorem}
+\begin{proof}
+For a certificate take its actual cheapest unseen prices. It contains their strict prefixes and, by the pessimistic completion, an actual optimum. This implies the lower bound. Conversely expose the strict prefixes for any feasible \(u\), then reveal the missing entries of an optimum minimizing \(e(u)\). The actual cheapest unseen prices are at least the chosen thresholds. The inequalities still hold, and an optimum is available. This proves sufficiency, including when several excerpts share a price.
+\end{proof}
+
+For any true optimum \(x^*\), replacing its choice at \(i\) by the free option gives \(D(\{i\})\le V-c_i(x_i^*)\). Hence every feasible threshold satisfies \(u_i\ge V-D(\{i\})\ge c_i(x_i^*)\). A missing witness entry can occur only at the boundary price. If all proper prices within each layer are distinct, every inclusion-minimal certificate is a union of price prefixes.
+
+We compute \(e(u)\) by replacing the price of an option by \((k+1)c_i(x)+\mathbf1[\text{proper and missing}]\). The multiplier makes the original cost primary. For fixed \(k\), enumeration uses \(2^k\) auxiliary optimizations and at most \(\prod_i |X_i|\) threshold vectors. This is an offline audit with exponential dependence on the list size. In our implementation the singleton inequalities initialize the thresholds. For a violated subset, branch by raising one of its thresholds to the next distinct price. Every feasible extension belongs to at least one branch. At a feasible vector, further price increases cannot decrease the objective in~\eqref{eq:price}, since adding one revealed entry reduces the minimum number missing by at most one. We stop that branch. Memoization and a lower bound on the number already committed only affect runtime.
+
+\subsection{Adaptive acquisition}
+At each round compute the two endpoints from the known scores and public costs. If they agree, return a cheapest available chain. Otherwise choose a chain realizing \(L(P)\) and query one cheapest unseen entry at every position where this chain uses a free score. In the experiments we scan known options in order of revelation with the full option first. At equal total cost retain the smallest leading key and keep the first transition on an exact tie, considering the free transition last. Within a document equal-priced unseen entries follow increasing (left endpoint, right endpoint) order. The mathematical bounds allow any fixed order within a price class. A strict gap forces at least one query. The process terminates after finitely many queries.
+
+\begin{theorem}[Query bound with price ties]\label{th:ratio}
+Let \(\Delta_i\) be the largest multiplicity of a proper price in document \(i\), or 1 if there is no proper option. The adaptive rule uses at most
+\[
+              k\OPT+\sum_{i=1}^k(\Delta_i-1)
+\]
+probes. In particular it is \(k\)-competitive for distinct prices within each document.
+\end{theorem}
+\begin{proof}
+Fix a minimum certificate for the realized table. Before a round with \(L(P)<V\), the free entries of the optimistic chain must intersect that certificate. If they were all outside it, assigning the chain's proposed scores to those entries and leaving all others at their true values would preserve the certificate while making a cheaper plan feasible. Each such round therefore pays at most \(k\) probes for a distinct certificate entry.
+
+If the process stops after these rounds the conclusion follows. Otherwise \(L(P)=V<U(P)\). At least one certificate entry is still missing, so preceding rounds number at most \(\OPT-1\). Until termination \(L(P)\) now stays at \(V\). For each later optimistic chain its free positions form a set tight in~\eqref{eq:cuts}, by the proof of Theorem~\ref{th:subset}. Once a cheapest unseen price rises, every subset containing that document is strictly slack, since the other prices cannot decrease. The document can therefore be probed at only one price during this final phase. At most \(\sum_i\Delta_i\) probes remain. Adding the two charges proves the bound.
+\end{proof}
+
+The tie correction is unavoidable already for one document. Give it a known passing full option of cost 2 and \(\Delta\) unknown options of cost 1. Let only the last one probed pass. A single positive observation proves the optimum is 1, whereas the deterministic search may need all \(\Delta\) probes. The next result refines the bound when prices are distinct.
+
+The same bounds can certify a budget decision earlier. A cap \(B\) is feasible when \(U(P)\le B\), and impossible when \(L(P)>B\). If neither holds, the two attained completions disagree.
+
+\subsection{Sharp deterministic ratios for distinct prices}
+Call a menu \emph{strict} if all its option costs are distinct, including the cost of the full document. Costs may coincide across documents. We compare deterministic algorithms to the smallest certificate for the realized table, in the worst case over independent integer scores and finite menus. We take the supremum over instances with \(\OPT>0\) and require zero queries when the initial scores certify the answer.
+
+\begin{theorem}[Strict menus]\label{th:sharp}
+For \(k\ge3\) the optimal deterministic competitive ratio on strict menus is \(k-1\), even if every proper option is required to be cheaper than its full document. For \(k=1\) the ratio is 1. For \(k=2\) it is \(4/3\) under that additional price restriction and \(3/2\) without it. The optimistic-chain algorithm attains all the upper bounds.
+\end{theorem}
+
+\begin{proof}
+Fix a minimum certificate \(C\) with a witnessed optimum \(x^*\). Every option strictly cheaper than \(x_i^*\) in its document must be in \(C\) if proper. Otherwise, giving it the score of \(x_i^*\) would improve the optimum while preserving the certificate. In particular, under strict costs any proper option costing at most \(c_i(x_i^*)\) belongs to \(C\).
+
+Call a round strict when \(L<V\). Every strict round queries at least one new entry of \(C\). If all \(k\) positions of its optimistic chain are free, each queried option costs at most \(c_i(x_i^*)\). Otherwise substitute the cheaper, necessarily available, \(x_i^*\) in that position and assign the other free entries the scores of their respective \(x_j^*\). This would lower the optimistic value. Thus a fully free strict round queries \(k\) entries of \(C\).
+
+The initial lower value is the sum of the individual minimum costs. This value is feasible optimistically by assigning the original scores. Hence every initial query belongs to \(C\). If the initial lower value equals \(V\), the unique tuple at the minimum individual costs is feasible in truth and at most one round suffices. Otherwise the first round is strict. Write \(h\ge1\) for its number of queries.
+
+For \(k\ge3\) each strict round costs at most \(k-1\) per newly queried certificate entry. The first saves \((k-2)h\ge1\) relative to this charge. If any rounds remain at \(L=V<U\), at least one certificate entry is still missing. By Theorem~\ref{th:ratio} those rounds cost at most \(k\) in total. The first-round saving pays for the extra unit. This proves the upper bound. For \(k=1\) use Theorem~\ref{th:ratio} directly.
+
+For \(k=2\), every strict-round query belongs to \(C\). The final phase costs at most two queries while at least one certificate entry is missing. Consequently the total is at most \(\OPT+1\). An excess requires both an initial strict round and a final phase, hence \(\OPT\ge2\). If all proper options are cheaper than their full documents and both layers have options to query, \(h=2\), so an excess requires \(\OPT\ge3\). With only one active layer, the final phase can cost only one probe and there is no excess.
+
+For the lower bound at \(k\ge3\), take an arbitrary positive integer \(n\). Give document \(i\) ID \(i\), and give the outsider ID \(k+1\) and score 0. In each layer \(i<k\), the full option and a base option score \(2k-i\) and cost \(n+2\) and 1, respectively. There are \(n\) tests of costs \(2,\ldots,n+1\), each scoring either \(-1\) or \(4k-i\). In the last layer the full option scores \(k\) and costs \(B=(k-1)n+2\). Its only proper option scores \(3k\) and costs 1.
+
+Using the last cheap option requires a high test in every preceding layer, and any such choice costs at most \((k-1)(n+1)+1<(k-1)+B\). Answer the first \(n-1\) test probes within each layer negatively. Its last test succeeds except in the last layer of tests to be exhausted, where it fails. Base and last-layer probes have the values specified above. Until all tests in all layers have been read, both a completion with success everywhere and one with a failed layer are possible. Their optima differ. This is the standard AND--OR adversary~\cite{charikar} embedded in an ordered chain.
+
+At the realized table the unique optimum uses the \(k-1\) base options and the last full option. Its certificate must reveal the bases, the tests in the failed layer (changing just one can enable the cheaper chain), and the last cheap option (lowering its score can enable an all-base prefix). These \(n+k\) observations also suffice. Even allowing every other unknown score to vary, the failed layer blocks the high last option. In addition to the \((k-1)n\) tests the \(k\) required base and final observations must be made. The ratio is at least \(((k-1)n+k)/(n+k)\), which tends to \(k-1\).
+
+For \(k=2\), use increasing IDs and outside score 0. The following entries are (score, cost).
+\[
+\begin{array}{@{}c|cc@{}}
+ & \text{first document} & \text{second document}\\
+\hline
+\text{All proper options cheaper} & (6,3),(2,1),(a,2)&(1,3),(4,1),(b,2)\\
+\text{General strict menus} & (6,3),(2,1),(a,2)&(4,1),(b,2)
+\end{array}
+\]
+The first entry of each menu is the full option. Answer the first of \(a,b\) queried with \(-1\). The other succeeds, scoring 5 for \(a\) or 1 for \(b\). Both must be tested, since two failures give optimum 4 and one success gives 3. Every proper cost-one entry must also be revealed, since otherwise the cost-two tuple could be made feasible. Those cost-one observations and the one success are a certificate. The two cases force ratios at least \(4/3\) and \(3/2\), respectively.
+\end{proof}
+
+\heading{What repeated costs change.}
+The full bound of Theorem~\ref{th:ratio} is attained for the stated minimum-leading-key choice on a family with ties. Use IDs \(1,\ldots,k\), outside ID \(k+1\) with score zero, full scores 2 and full costs 1 in the first \(k-1\) layers and 2 in the last. In each layer give \(\Delta\) proper options cost 1. All score \(-1\), except the last one tried in the final layer, which scores 1. Before that success, free options can all score 0, hence the least-leading-key recurrence chooses a fully free chain. It spends \(k\Delta\) probes. The success alone certifies the attainable minimum \(k\). This example permits equality between full and proper costs. It proves sharpness for the specified rule, without asserting a matching universal lower bound for arbitrary tie-aware strategies.
+
+\subsection{Numerical meaning of an unseen score}\label{sec:lattice}
+The allowed score domain matters. Take document IDs 3 and 2, an outside ID of 1 and an outside score of 0. The two full choices have (score, cost) pairs \((3,3)\) and \((2,4)\). Both documents have an observed \((1,1)\) choice. The second has an unseen cost-two choice with realized score \(-1\). The optimum is 4. To improve it without changing those observations, the unseen score must lie strictly between 0 and 1. Two observations suffice for integer completions, while three are necessary over the reals. Necessity follows by changing each cost-one score in turn to enable a cheaper plan, and, over the reals, assigning the remaining score \(1/2\).
+
+To represent arbitrary real completions, sort the \emph{observed} scores, including the outside score, and space the distinct anchors \(k+1\) integer steps apart. Equal values retain one level. The minimum-key rule operates on this integer representation. A strictly greater real score need not have a smallest permissible value. Rebuild this coding after each batch. Any single chain inserts at most \(k\) unknown scores. Keeping their order and ties, it can be copied into these gaps, and integer chains can be embedded back into the real line. This preserves every feasible option tuple and the two endpoint costs. Concealed scores never determine the online spacing.
+
+In the experiments the individual dot products use double precision on stored vectors, followed by conversion to binary32. We verify that each row maximum in the scored menus becomes an exact integer when multiplied by \(2^{48}\), then sum integers. This is an exact representation of the implemented score. It does not assert exact arithmetic inside the encoder. Across the two re-encoding sets, the smallest distinct within-question score gap, including the outside key, is \(2^{-22}\), or \(67{,}108{,}864\) lattice steps. There are 10 ranks. Every subset of observed anchors therefore has sufficient space for the same interpolation argument. We repeated acquisition using only dynamically recoded observations, and separately compared every offline \(D(S)\). All calls, witnesses and costs agreed on all 96 questions. As the spacing condition holds for every subset of anchors, the attainable chains agree for every observation set. Hence both endpoint costs, the certificate families and their minima for either unit or weighted fees agree. This is a property of the tested tables. Equal scores remain tied, as required by the original ID rule. The comparison is to a dense independent completion model. It does not assert that a particular encoder can generate every completion.
+
+\subsection{Priced probes and finite score ranges}
+To distinguish an encoder's cost from the size of a reader input, let the fee \(w_i(x)>0\) of revealing a proper option be public. Theorem~\ref{th:min} holds with the total fee of the strict prefixes and the minimum missing fee along an optimum. Its proof is identical, since an observation set still contains those two disjoint parts. For integral fees, a multiplier larger than the sum of the largest fees per layer implements the secondary objective exactly.
+
+There is also a weighted witness rule. At each unresolved step, form \(W\) from \emph{all} cheapest unseen entries of each layer that can occur as a free layer on some optimistic optimum. Decreasing the price of its free choice by one solely for this test detects such a layer by a strict decrease of \(L\), since costs are integral. Every certificate for the realized instance intersects \(W\). If \(L<V\), use a cheaper optimistic chain as in Theorem~\ref{th:ratio}. If \(L=V<U\), any certificate has an optimal witness with some entry still unseen by the search. Each of its unseen choices must have its layer's cheapest unseen price. Otherwise substituting that price and copying its score would contradict \(L=V\). Its unseen entries therefore belong to \(W\).
+
+Give each entry residual fee initially \(w_i(x)\). Subtract the smallest remaining fee in \(W\) from all its elements and reveal the entries reaching zero. Let \(b\) be the maximum size of these sets on the run. Each step charges its subtraction to at least one entry of any fixed certificate, and an entry can be charged at most its fee. The sum of all subtractions is at most the minimum certificate fee. The algorithm spends at most \(b\) times this amount, with \(b\le\sum_i\Delta_i\). For a solved initial state set \(b=0\). This is a standard witness charging argument applied to the specific unresolved set. It does not imply an improvement in the number of rounds.
+
+\heading{Score bounds and dependence.}
+For independent completions in an integer range \([a,b]\), suppose the realized table lies inside this range, the outside score is greater than \(a\), and every true score including the outside one is at most \(b-k\). An optimistic upward pass never adds more than one per layer. Both endpoints can therefore be attained inside the range. The headroom concerns the measured table, not a tighter public constraint on the completions. In both samples the score range \([-32,32]\) scaled by \(2^{48}\) has ample headroom.
+
+A model may also imply equalities between inputs. Let \(a_0\) count proper alternatives whose equivalence class contains a known input, and \(r\) count occurrences beyond the first in the remaining proper-input classes. If the only added information is that identical inputs have equal scores, the independent certificate minimum can fall by at most \(a_0+2r\). Take a certificate for the equality-constrained problem and additionally reveal the proper members of known classes and all entries in the remaining nonsingleton classes. This adds at most \(a_0+2r\) probes. Every surviving completion satisfies all equalities. Counting repetitions among proper options alone would miss a crop equal to an already known full document. This bound does not cover general geometric side information.
+
+\section{How we tested the guarantees}
+The experiments separate three questions. Does a retained region still contain annotated evidence? Does a reader recover an answer from the resulting text? How many expensive encoder calls suffice when scores are recomputed? The first studies are exploratory. We wrote the SQuAD sampling and reader comparison protocol locally before computing the new rankings and reader outputs. This is a time-ordered development record without external preregistration.
+
+\subsection{Text and page matrices}
+For SciFact~\cite{scifact}, we use the public token matrices for 300 BEIR queries against 5,183 documents with AnswerAI ColBERT small, ColBERTv2 and BGE small ColBERT contrastive~\cite{scivectors}. The top eleven agree with the supplied rankings for every query and model. Ordered lists at depth 100 differ on five AnswerAI queries and one BGE query. These differences lie beyond the decision boundary. We recovered the positions of all retained tokens by checking the entire sequence of token IDs against each release. We keep marker positions permanently available. A crop is a nonempty interval of retained lexical positions. An additional experiment uses title and abstract sentence boundaries, including the available portion of the last unit.
+
+The 339 relevant pairs include 209 with explicit SciFact rationale groups. Truncation leaves at least one complete group on 145, 67 and 147 of these pairs, respectively. Retrieval and visibility jointly determine the smaller evaluation sets in Table~\ref{tab:evidence}. We require all encoded lexical positions of every sentence in at least one fully visible group. This excludes unobservable evidence and makes the denominator model dependent. The experiment includes an evaluation on the common pairs.
+
+For visual documents we use all 215 English questions on 1,360 pages in ViDoRe V3 Computer Science~\cite{vidore,visualdata}. We exclude translations. Figure~\ref{fig:example} illustrates the case in the introduction. The archived ColQwen2 matrices contain a \(31\times24\) grid plus eleven permanent positions after padding removal. We use the standard row-major processor geometry with four prefix and seven suffix positions. All image dimensions and token counts agree with that mapping. The embedding release lacks a cell-by-cell coordinate map, so this remains a layout assumption. The label file matches the original release by SHA-256. For a fully relevant page, the retained rectangle must contain all bounding boxes of at least one annotator. We also compute the largest per-annotator fraction of union area covered in the original page coordinates. The 154 retrieved fully relevant pairs come from 120 queries. The other 524 retrieved positive pairs provide partial evidence and are reported separately.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.94\linewidth]{localization.pdf}
+\caption{The leading page for query 0 on ViDoRe V3 Computer Science. Teal marks the retained rectangle, the dashed outline marks human evidence. Shading uses the frozen single-cell score. Panel B protects the order even when other results expand.}
+\label{fig:example}
+\end{figure}
+\begin{table}[htbp]
+\centering\small
+\caption{Minimum total size and retained evidence under frozen embeddings. Size is the fraction of all content positions across all ten results. Hits count complete groups among the indicated eligible pairs. Each model has its own denominator. The two objectives use independent minimum-size solutions.}
+\label{tab:evidence}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+& &\multicolumn{2}{c}{Keep order}&\multicolumn{2}{c}{Keep scores}\\
+\cmidrule(lr){3-4}\cmidrule(l){5-6}
+Collection and model&Eligible&Size&Hits&Size&Hits\\
+\midrule
+SciFact, AnswerAI &140&40.6\%&4&86.7\%&123\\
+SciFact, ColBERTv2&66&36.4\%&3&78.8\%&36\\
+SciFact, BGE&138&26.0\%&0&86.3\%&116\\
+ViDoRe V3 CS, ColQwen2&154&12.9\%&2&65.5\%&78\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\heading{What accounts for the low hit counts?}
+In each row of Table~\ref{tab:evidence}, a second optimization maximized the number of complete hits among \emph{all} minimum-cost ordered solutions. The counts did not improve. On the 62 common retrieved and visible text pairs the three models retained 2, 3 and 0 complete groups. In the AnswerAI experiment, only 13 of the 140 selected lengths could hold any complete rationale even if freely repositioned within that document. Seventy-three selected intervals did not intersect any annotated evidence token. Much of the loss is a consequence of the length objective itself.
+
+Sentence alignment raised the three text hit counts to 57, 28 and 32, using 57.7\%, 58.3\% and 42.3\% of the original positions. On fully relevant visual pairs the mean area coverage was 7.3\%, with zero overlap on 59 pages. Retaining all scores raised mean coverage to 88.1\%. On partial visual evidence the complete counts were 11 and 242 out of 524, respectively. Rebuilding the full ranking without document-side permanent positions gave 5/140 text hits for AnswerAI and 2/155 fully relevant visual hits at the ordered minimum. With query special and expansion positions also removed, AnswerAI retained 4/140. For the primary text matrices, keeping the first document whole and requiring the best non-title unit at ranks 2--5 retained 127/140 groups at 54.1\% of positions. This exploratory observation motivated testing protected units on a separate QA collection. The analogous rule with best half-side windows achieved 77/154 fully relevant visual hits at 32.4\% of positions. Two unchanged leading pages and a minimum ordered tail achieved 103/154 at 32.5\%. The comparison uses similar aggregate sizes, without per-query matching. All these are measurements of visible evidence. The vectors can encode information from outside the excerpt.
+
+\subsection{An extractive reader on a separate collection}
+We used the SQuAD 1.1 development set~\cite{squad} with all 2,067 paragraphs as the corpus. Within each of the 48 articles we sorted question IDs by SHA-256 and kept the first 12 questions from distinct paragraphs. We used a public FP32 ONNX export of AnswerAI ColBERT small and a DistilBERT reader fine-tuned for SQuAD~\cite{models,distilbert}. We used no article titles. The marked SQuAD subset is for evaluation and was not used to select model weights. Paragraphs were clipped on whitespace to at most 297 retriever pieces and 400 reader pieces, affecting 79 paragraphs. One retrieval question exceeded 29 content pieces. No reader question exceeded 64. We used masked expansion to length 32, retained the document's start, marker and end vectors, and filtered standalone ASCII punctuation. The export supplies normalized token embeddings. The source paragraph occurred first on 514/576 questions and in the top ten on 569/576.
+
+Candidate excerpts are consecutive complete units from the encoded prefix, split at whitespace following a period, question mark or exclamation mark. The cost is the actual number of cased reader context pieces in the literal excerpt. We separately count repeated questions and special tokens. The cap is 60\% of the original ten contexts, rounded down per question. All caps and costs use unpadded content. We verified the token count of the selected literal substrings.
+
+\heading{Policies.}
+The minimum uses~\eqref{eq:dp}. The whole-prefix policy restores as many leading documents as the cap allows, then minimizes suffix cost. The protected policy first restores the leader if possible. It next maximizes the leading run containing each document's best individually scored unit, breaking unit ties by earliest location. Subject to this, it maximizes the intact leading prefix and minimizes the residual cost. A whole document always contains its anchor. These nested constraints can be imposed by filtering menus and applying~\eqref{eq:dp}.
+
+The primary control uses the \emph{same realized cost on every question} as the protected policy. It maximizes the intact leading prefix at that exact cost, without requiring anchors. For the remaining suffix we take the smallest feasible leading key and use earliest endpoints for ties at the same key. This deterministic control can be unfavorable to high retrieval scores. Before inspecting reader outcomes, we added a stronger secondary comparator maximizing total MaxSim at the matched cost and another at any cost under the cap. For each option and cost, maintain the maximum suffix utility over smaller successor keys. Scanning both adjacent menus in key order permits a running maximum per cost. After sorting, the work is \(O(B\sum_i|X_i|)\). We cross-checked the score optimization on 300 small tables.
+
+Two alternatives relax the ten-result contract. One reads a longest affordable prefix of entire paragraphs. The other independently picks the best-scoring excerpt within 60\% of each document's own cost, dropping it when none fits. These alternatives answer the engineering question of whether the order constraint is worth paying for.
+
+\heading{Reader and inference.}
+We extract the span with greatest start-plus-end logit across all presented passages, using at most 30 context pieces. Ties favor earlier results and earlier coordinates. We compute exact match and token F1 against the best reference after lowercasing, removing ASCII punctuation and English articles, and collapsing whitespace. The primary paired contrast is protected minus matched F1 on feasible questions. All contrasts use unrounded scores. We resample the 48 source articles as clusters with replacement, retaining their questions, 10,000 times (seed 8851), and report percentile intervals for the question-weighted difference. Other comparisons are descriptive. SQuAD is a separate collection for policy evaluation, but the reader was specifically trained for this task.
+
+\section{What a reader gains and loses}
+The 60\% cap is feasible on 307/576 questions (53.3\%, cluster interval 48.3--58.3\%). At caps of 40\%, 50\%, 70\% and 80\%, the counts are 49, 170, 477 and 559. No choice within the stipulated menus can remove an infeasibility. Among the 307 feasible cases, 304 contain a visible labeled answer in the full source paragraph among the ten results. A hindsight run requiring retention of a labeled answer in that paragraph still fits 298 cases. This measures the cost of additional evidence constraints when their locations are given. The full, matched and score-maximizing controls use no labeled spans.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Extractive QA on the 307 feasible questions. Context is total context pieces relative to the full presentations. Input includes repeated questions and special tokens. Ordered counts exact top-ten lists. Span counts intact annotated spans in their source paragraph. EM and F1 use a 0--100 scale.}
+\label{tab:qa}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Policy & Context & Input & Ordered & Span & EM & F1\\
+\midrule
+Full reference & 100.0\%&100.0\%&307&304&64.17&71.17\\
+Minimum cost &47.8\%&52.0\%&307&210&48.21&55.10\\
+Whole prefix, ranked tail &56.2\%&59.7\%&307&272&57.33&63.39\\
+Matched cost &56.5\%&60.0\%&307&272&57.33&64.29\\
+Protected units &56.5\%&60.0\%&307&283&59.93&66.80\\
+Maximize score, matched &56.5\%&60.0\%&307&281&59.61&66.29\\
+Maximize score, cap &59.5\%&62.8\%&307&291&61.24&67.93\\
+\midrule
+Independent excerpts &47.4\%&51.5\%&1&280&58.31&65.02\\
+Whole documents until cap &54.3\%&54.3\%&0&301&66.12&73.56\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The primary F1 difference is \(+2.51\) points (95\% interval \(+0.45\) to \(+4.60\)). The plans differ on 85 questions. F1 increases on 13 and decreases on 5. Both plans use 303,015 context pieces with equal costs question by question. Against the stronger score-maximizing control the difference shrinks to \(+0.51\) (\(-2.12\) to \(+3.21\)). The experiment does not establish superiority over score maximization. Figure~\ref{fig:effects} shows the paired contrasts. The minimum-cost plan loses 16.07 points versus full input (\(-21.01\) to \(-11.22\)).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.96\linewidth]{effects.pdf}
+\caption{Paired reader comparisons on the 307 feasible questions, clustered by article. Positive differences favor protected units. Only the first contrast is primary. Score controls were added after inspecting plans and before inspecting reader outcomes.}
+\label{fig:effects}
+\end{figure}
+
+In the 269 infeasible cases our protected policy falls back to the full list, exceeding the cap in all 269. Over all 576 questions this yields F1 67.62 compared with 69.95 for full contexts. The fallback is an explicit policy choice and cannot enforce a hard limit. The minimum on all 576 gives F1 55.96.
+
+The shorter whole-document prefix averages 5.45 passages on feasible questions and beats protection by 6.76 points (descriptive interval 2.68 to 10.82). Scores across passages are uncalibrated. Using only the first full passage yields 78.58 F1 on the feasible subset. This sensitivity check and the high first-rank source rate limit generalization to tasks requiring multiple documents. The data support testing a shorter list first when the application allows it.
+
+\subsection{Separating order, localization and reading}\label{sec:decompose}
+We performed the following analyses after review. First, removing the internal order constraint while keeping all ten document IDs makes the 60\% cap feasible on \textbf{516 of 576 questions}, up from 307. The aggregate minimum decreases from 567,768 to 434,338 context pieces. A product that needs a stable set of sources may pay substantially for an additional ordering constraint.
+
+We maximized total score again on the same 307 questions at the exact protected-plan cost, now testing each ID against the outside key alone. Ties in aggregate utility favored the ordered solution whenever it was also optimal. The set-only rule retained the original order in 78 cases. It preserved a labeled answer for 299 questions, versus 281 for the score-maximizing ordered rule. Its F1 was 69.80 versus 66.29, a paired difference of \(+3.50\) points (descriptive 95\% interval \(+0.63\) to \(+6.36\)). Reader ties still use the original rank. Thus the comparison isolates the constraint on the chosen excerpts rather than any reader-side reordering.
+
+Second, of 94 source spans lost by the ordered minimum, 88 could be retained under the same cap and exact order if the location were known. This is a hindsight feasibility result, not an implementable prediction of answer locations. A separate failure occurs when a correct answer is available to the reader but another passage wins. Among 304 full contexts with a visible source answer, the source paragraph alone gave an exact match on 236 questions. In 39 of these a different passage displaced it with an incorrect prediction. For protected excerpts the corresponding counts were 283, 227 and 44. Independent passage logits can be poorly calibrated~\cite{clark,multipassage}. Reading just the original leader fits every one of the 576 budgets and yields 79.69 F1 overall. Its success is consistent with the source being ranked first on 514 questions. It supplies neither ten results nor evidence across multiple documents.
+
+\section{Re-encoding and the cost of certification}
+On the first selected question in each article we re-encoded the returned excerpts as independent strings and kept all outside scores fixed. Re-encoding the original full inputs restored all 48 lists. Re-encoding the shortest frozen solution restored the full order in only 2/48 cases, with 458 of 480 original IDs retained across the lists. The leading document survived on 35/48 questions. Among the 22 feasible cases in this subset the protected and matched solutions each preserved the entire order after re-encoding in only one case. A stored token vector can depend on words excluded from the display.
+
+\subsection{An exhaustive score oracle}
+Motivated by this failure, we evaluated every proper sentence-unit interval in the same 48 lists, with the unchanged full score available for free. Each distinct document interval was encoded alone without padding. We calculated 8,095 query-specific scores for 7,787 distinct document-interval pairs. The exhaustive table is for audit. The online procedure receives only ID order, public lengths, full scores, the outside key and a callback returning one score per request. Query counts are per question. The independent-score comparison does not assign a separate probe to every query-token match.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Re-encoded exact minima on the initial 48 questions. Calls are score revelations. Rounds are algorithmic feedback steps summed over questions. The third column counts reader context pieces in the requested candidates, a length proxy that excludes encoder overhead.}
+\label{tab:calls}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Selection rule&Calls&Pieces&Rounds\\
+\midrule
+Exhaustive table&8,095&659,994&---\\
+Globally cheapest price&7,479&552,786&4,931\\
+One per active document&6,991&493,097&1,277\\
+Optimistic chain&5,260&326,994&1,514\\
+Only its first unknown&5,353&336,908&5,353\\
+Only its last unknown&5,248&329,039&5,248\\
+Minimum certificate in hindsight&5,099&---&---\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+All online variants use the same endpoint test. Globally cheapest probes one cheapest option per layer tied for minimum price across layers. Uniform probing visits every unexhausted layer once. Single-position selectors trade calls for more feedback steps. Uniform probing is a particularly relevant baseline. With distinct proper prices, it finds a price-prefix certificate in the minimum number of rounds among strategies limited to one query per document per round. Indeed, a certificate minimizing the largest per-document probe count can be reduced to an inclusion-minimal one. By the prefix property the uniform policy contains it after that many rounds, and no policy with the same per-round limit can certify with fewer rounds. The optimistic-chain rule uses 35.0\% fewer calls than exhaustive scoring, with a median of 28 rounds per question (range 6--65). Its total is 3.16\% above the sum of the exact certificate minima. It attains those minima on 8/48 instances and its largest per-instance ratio is 1.142. The singleton inequalities alone, including the best missing witness entries, give 5,032 and fall short on 22 instances. Joint cuts therefore change the benchmark (Figure~\ref{fig:cost}).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.99\linewidth]{certification.pdf}
+\caption{Left, the first sampled question. Both bounds reach 751 reader pieces after 57 of 83 possible calls. Right, certificate and online cost for the 48 initial questions. Each denominator is the number of proper excerpts for that query.}
+\label{fig:cost}
+\end{figure}
+
+The re-encoded optimum uses 41,847 of 80,154 original context pieces. It fits the 60\% cap in 35 of these 48 cases. Deciding just that question by the two bounds takes 4,566 probes in total. This is a change of scoring function. It does not improve the frozen optimization problem by relaxing its constraints. We evaluate the new texts separately below.
+
+\heading{Verification.}
+We tested the strict-menu bounds on 4,900 small instances, the AND--OR lower-bound families on 404 instances and the tie construction on 72. In each of the two empirical samples, 47 of 48 queries had repeated prices in at least one document. The largest price multiplicity was four. The strict-menu result therefore has a narrower empirical scope than the general algorithm.
+
+We tested the certificate formula and the online rule on 428 synthetic tables, including ties, and examined 11,876 subsets of observed scores. For small cases we explicitly evaluated 59,562 completions. When there are \(k\) layers, observed integer scores in \([-1,2k]\) and outside score zero, ascending assignments to missing entries need at most \(3k\) to realize an optimistic chain. Setting all missing entries to \(-1\) realizes the pessimistic endpoint. We also tested equal-cost families with up to 40 alternatives. On the empirical tables we checked that each charged path is feasible at its realized scores and that each returned certificate closes its own interval.
+
+\subsection{Direct timing on a second set of questions}
+We selected the second sampled question from each article, using source paragraphs distinct from the first set. This is a follow-up study on a shared corpus. Before scoring the new options we fixed the four methods and local timing procedure. There were 9,406 proper options. The serial methods ran the same FP32 ONNX encoder with one unpadded input per call. Each run began without any scores cached for proper excerpts. The adaptive method made real model calls and could inspect only the values it had requested. An additional full baseline sorted by length and batched up to 12 inputs with padding. We checked the resulting witnesses against the singleton reference.
+
+On an Apple M5 Max with 36 GiB of memory we used ONNX Runtime 1.23.2, the CPU provider and four intra-operation threads. After dummy warmup we shuffled method order independently per query with seed 659001 and reversed it on a second pass. We timed tokenizing each requested crop, encoding it, reducing the similarities and optimizing or certifying the list. Query vectors, full-paragraph scores, the candidate boundaries and their costs were common inputs. Model loading, first-stage retrieval, offline auditing and answer extraction are outside the timer. Other processes shared the host. Table~\ref{tab:timed} uses the mean of two times per question. Intervals resample the 48 paired questions 10,000 times, with one question per article.
+
+\begin{table}[ht]
+\centering\small
+\caption{Second question per article. Scores and unpadded encoder input pieces are totals for one pass. Time is seconds per query. Ratios use sums of paired times, relative to the optimistic-chain method.}
+\label{tab:timed}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Method & Scores & Pieces & Mean & p95 & Ratio (95\% interval)\\
+\midrule
+Exhaustive, single & 9,406 & 804,151 & 3.50 & 5.27 & 2.10 (1.91--2.32)\\
+Exhaustive, batched & 9,406 & 804,151 & 2.94 & 4.81 & 1.76 (1.60--1.96)\\
+Uniform & 8,099 & 603,054 & 2.72 & 4.98 & 1.63 (1.55--1.72)\\
+Optimistic chain & 5,766 & 366,074 & 1.67 & 2.92 & 1.00\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Across both passes the three singleton methods agreed on every score they had in common. The batched encoder produced 10,480 numerical differences across 18,812 comparisons, with maximum absolute difference \(5.49\cdot10^{-6}\) or smaller. Every returned list satisfied the reference order at the reference optimum cost. This check concerns the selected chain and cost. It does not require the chain itself to be unique. The adaptive method was faster than exhaustive singleton scoring for all 48 paired means and faster than the batched control for 46. A p95 over 48 observations is sensitive to a few long examples. The two singleton speed ratios were 2.11 and 2.09, and the corresponding batched ratios were 1.78 and 1.74. The maximum numerical difference exceeds the minimum spacing in Section~\ref{sec:lattice}. Our check is empirical, with no general equivalence guarantee between batched and singleton inference. Each serial probe ran the encoder once. Batched scoring invoked it once per group of up to twelve inputs. An application with high per-round latency may rank the methods differently. The median adaptive depth was 31.5 rounds and the maximum was 86.
+
+In a separate reversed-order comparison on the same follow-up questions, querying only the last unresolved position on a path took 5,834 calls and 1.77 s per query versus 5,766 and 1.69 s for querying all unresolved positions. The paired ratio was 1.05 (1.02--1.07). These measurements include model calls but omit network overhead.
+
+The offline optimum was 5,607 probes. The adaptive method evaluated 38.70\% fewer candidates than exhaustive scoring and used 54.48\% fewer unpadded encoder input pieces. It tied the certificate minimum on 8/48 follow-up questions. The online total exceeded it by 2.84\%. The worst observed per-question ratio was 1.169. Joint inequalities increased the singleton-only lower bound on 19 of 48 questions. The optimal lists retained 42,297 of 84,219 original reader context pieces. Deciding feasibility at the 60\% cap by stopping at the first conclusive bound used 4,611 probes, versus 5,766 for full optimization. The cap was feasible on 37 questions. Proportions in these timing and acquisition comparisons use paired totals. They need not equal the average of individual ratios. These are prefixes of the measured traces, not separate latency measurements.
+
+\heading{Fees and information sharing.}
+Using encoder input pieces as fees, the two offline minima were 320,724 and 355,294. The simple path rule spent 333,181 and 366,074. The weighted witness variant spent 333,605 and 367,490. We found no practical advantage for the more complex choice rule here. Input length does not represent the entire cost of self-attention. We found three repeated proper token-ID sequences across the within-question comparisons in each set. None of the 17,501 proper alternatives matched any of the 2,067 full inputs. Collapsing these identities alone can reduce either aggregate certificate minimum by at most six probes. Additional model structure could give greater savings.
+
+\heading{Independent verification.}
+A second checker used a different state space and branched on literal option identities rather than price prefixes. Subtracting from each score the number of ID-order breaks on its suffix turns the chain into a weakly decreasing numeric sequence. An optimistic unknown can copy its successor's adjusted score. The checker computes minimum costs on these score levels and starts by testing each option individually with all others known. If the remaining optimistic cost is too low, every certifying extension must reveal at least one unknown option on that particular cheaper chain. The checker branches on all of them. Once no cheaper path remains, it charges only the missing witness entries. It confirmed the minimum on all 96 tables, visiting 10,389 and 24,315 states in the two sets. A standalone verifier replayed both exact-cost and cap decisions without access to unqueried scores.
+
+\subsection{Reader latency and recomputed inputs}
+For the first sampled question per article we measured reader inference on CPU. The seven main policies ran without sharing predictions across methods. Each had one warmup and three measured repetitions per question, with method order reversed and rotated. We grouped up to four passages of similar length within a question, timed preparation from stored question IDs and literal excerpt text, reader inference, span extraction and selection, and excluded the prior retrieval and planning stages. The main accuracy computation used length-sorted batches of eight with duplicate inputs cached across methods. No selected answer string changed in the timing runs.
+
+On the 22 feasible questions in this slice, the mean of the per-question median times was 688 ms for full input, 373 ms for the minimum, 440 ms for protected excerpts and 441 ms for their matched control. Over all 48, using the full fallback on infeasible questions, protection took 571 ms versus 693 ms for full input. On the 22 feasible questions, full-to-protected time had a paired ratio of 1.56 (95\% interval 1.51--1.61). These local reader measurements have a different denominator and a different endpoint from the rescoring measurements.
+
+Finally we passed the \emph{actual re-encoded optima} from both 48-question sets to the reader. Across these 96 questions their total context length was 84,144 pieces, compared with 164,373 at full size. F1 was 51.55 versus 69.64 on full inputs, a difference of \(-18.08\) points (article-cluster interval \(-27.84\) to \(-8.48\)). Frozen minima on the same questions gave 53.69 F1. The re-encoded minus frozen difference was \(-2.13\) points (\(-9.84\) to \(+5.77\)). Thus certifying the changed scoring contract still leaves a substantial evidence-selection problem.
+
+\section{Related work}
+\heading{Verification with uncertain inputs.}
+The suffix program is a layered shortest-path computation. Optimistic evaluation is central to LazySP~\cite{dellin,lazy}. Witness sets and disjoint charging are classical in explorable uncertainty~\cite{witness,sorting}. We use those ideas for a score probe that can change the feasibility of two adjacent comparisons. The charge in the final phase of Theorem~\ref{th:ratio} addresses interchangeable optima with repeated prices.
+
+Erlebach, Hoffmann and Kammer~\cite{cheapest} studied the cheapest member of a fixed family with uncertain weights. Their conference version gives \(d\OPT+d\) and, with the 1-gap property, \(d\OPT+1\) for maximum set size \(d\) (Theorems 9 and 12). Megow and Schlöter~\cite[Lemma B.1]{minset} characterize feasible query sets for minimum-weight selection by covering inequalities. In our problem weights are public. The hidden scores determine which chains are feasible. The specific simplification is to one unresolved price per document, the free-layer costs \(D(S)\), and the extra cost of a jointly attainable witness. Our lower bound embeds the AND--OR construction from priced information~\cite{charikar}. The claimed competitive constant concerns this ordered-menu model.
+
+Sui and Tang~\cite[Theorem 2]{cas} give a top-set certificate that composes row frontiers around one cut under information-disjointness. Here the IDs are fixed and a cheaper chain can require simultaneous changes at multiple ranks. The three-document example demonstrates the obstruction to using the singleton inequalities alone. Prior work on two-stage audit records~\cite{logs} preserves scan costs across reranking depths. The objects revealed here are alternative scores for a fixed query.
+
+\heading{Retrieval and compression.}
+ColBERT and ColPali supply the score~\cite{colbert,colpali}. Zong and Piwowarski~\cite{zong} study removal of document vectors without changing a score over possible queries. We optimize contiguous options for a particular query and allow the scores to move. Extractive explanations~\cite{extract}, RECOMP~\cite{recomp}, Provence~\cite{provence} and FGR-ColBERT~\cite{fgr} study sentence selection, compression or fine-grained relevance. KEEP-Bench~\cite{keep} and CoRA-Bench~\cite{cora} explicitly evaluate evidence preservation. We measure what remains when length is minimized \emph{exactly} subject to the same ordered IDs, and compare it with the weaker constraint of retaining the set.
+
+\section{Limitations and practical implications}
+A team using a fixed display list should decide whether its application needs the same IDs, a fixed order, or a fixed order that survives reopening results. In our setting the set-only test admitted 209 more questions at 60\%. When the order is essential, the minimum-cost algorithm gives a feasibility test before negotiating a larger budget. A separate utility or evidence condition should guide the excerpts sent to the reader. If the application can drop results, reading a few intact passages is a strong control.
+
+A system reusing standalone text should recompute its encoder scores or keep the original ranks as separate metadata. Adaptive acquisition targets the cost of certifying the shortest re-encoded solution. It spends extra time to enforce a contract, and a simple display-only reader may have no need for it. Our measurements concern one CPU, one encoder and one question-answering checkpoint. We have not measured a production service, GPU throughput, network effects, index construction, generative quality or image re-encoding. The audit model leaves out latent geometry, cross-query work sharing and learned bounds. Its exact minimum is a reference within that model. The offline algorithm can be expensive for large \(k\).
+
+\heading{Reproduction and assistance.}
+The accompanying materials contain pinned manifests, local protocols, code, anonymized cost and score tables, acquisition traces and verification commands. Raw source texts, images and model weights are retrieved separately. The author initiated the research and requested practical tests. OpenAI Codex developed the models, algorithms and proofs, wrote and ran the experiments and drafted the paper. A private GPT-6.3 Astra review through OpenResearch proposed the sharp \(k-1\) construction and upper-bound argument, identified the completion-grid issue and suggested additional controls. Codex checked these arguments, derived the two-layer cases and verified the numerical controls. A second pass by the same AI reviewer examined the changes and identified the need to handle known inputs in the duplicate bound. The reviewer received text and aggregate tables and did not run the experiments. No human peer review or proof-assistant verification is claimed.
+
+\begin{thebibliography}{99}
+\setlength{\itemsep}{1.2pt}\setlength{\parskip}{0pt}
+\fontsize{9.2}{10.9}\selectfont
+\bibitem{colbert} O. Khattab and M. Zaharia. ColBERT: Efficient and Effective Passage Search via Contextualized Late Interaction over BERT. SIGIR, 2020. \arxiv{2004.12832}.
+\bibitem{colpali} M. Faysse et al. ColPali: Efficient Document Retrieval with Vision Language Models. ICLR, 2025. \arxiv{2407.01449}.
+\bibitem{zong} Y. Zong and B. Piwowarski. Towards Lossless Token Pruning in Late-Interaction Retrieval Models. 2025. \arxiv{2504.12778}.
+\bibitem{fgr} A. Jarolím and M. Fajčík. FGR-ColBERT: Identifying Fine-Grained Relevance Tokens During Retrieval. 2026. \arxiv{2604.00242}.
+\bibitem{keep} Z. Man et al. KEEP-Bench: Evaluating Evidence Preservation in Context Compression. 2026. \arxiv{2610.26827}.
+\bibitem{cora} H. Pardawala et al. CoRA-Bench: Evaluating Evidence Preservation by Context Selectors Under Token Budgets. 2026. \arxiv{2611.10238}.
+\bibitem{dellin} C. M. Dellin and S. S. Srinivasa. A Unifying Formalism for Shortest Path Problems with Expensive Edge Evaluations via Lazy Best-First Search over Paths with Edge Selectors. 2016. \arxiv{1603.03490}.
+\bibitem{lazy} N. Haghtalab et al. The Provable Virtue of Laziness in Motion Planning. ICAPS, 2018. \arxiv{1710.04101}.
+\bibitem{witness} T. Erlebach and M. Hoffmann. \href{https://eatcs.org/beatcs/index.php/beatcs/article/view/335}{Query-Competitive Algorithms for Computing with Uncertainty}. Bulletin of the EATCS 116, 2015. See Algorithm 1 and Lemma 1.
+\bibitem{sorting} M. M. Halldórsson and M. S. de Lima. Query-Competitive Sorting with Uncertainty. 2020. \arxiv{2012.09475}.
+\bibitem{cas} Y. Sui and Y. Tang. Certify the Decision, Not Every Score: Exact Top-$k$ Selection from Few Evaluations. 2026. \arxiv{2610.14996}.
+\bibitem{cheapest} T. Erlebach, M. Hoffmann and F. Kammer. \href{https://www.sciencedirect.com/science/article/pii/S0304397515010865}{Query-competitive algorithms for cheapest set problems under uncertainty}. Theoretical Computer Science 613, 2016. \href{https://figshare.com/articles/conference_contribution/Query-competitive_algorithms_for_cheapest_set_problems_under_uncertainty/10127888}{Conference version}.
+\bibitem{minset} N. Megow and J. Schlöter. Set Selection under Explorable Stochastic Uncertainty via Covering Techniques. \arxiv{2211.01097}. See Lemma B.1.
+\bibitem{charikar} M. Charikar et al. \href{https://www.sciencedirect.com/science/article/pii/S0022000002918283}{Query Strategies for Priced Information}. Journal of Computer and System Sciences 64, 2002.
+\bibitem{clark} C. Clark and M. Gardner. Simple and Effective Multi-Paragraph Reading Comprehension. ACL, 2018. \arxiv{1710.10723}.
+\bibitem{multipassage} Z. Wang et al. Multi-passage BERT: A Globally Normalized BERT Model for Open-domain Question Answering. \arxiv{1908.08167}.
+\bibitem{extract} J. Leonhardt, K. Rudra and A. Anand. Extractive Explanations for Interpretable Text Ranking. \arxiv{2106.12460}.
+\bibitem{recomp} F. Xu, W. Shi and E. Choi. RECOMP: Improving Retrieval-Augmented LMs with Compression and Selective Augmentation. \arxiv{2310.04408}.
+\bibitem{provence} N. Chirkova et al. Provence: Efficient and Robust Context Pruning for Retrieval-Augmented Generation. \arxiv{2501.16214}.
+\bibitem{logs} A. Standrik. Minimum Audit Logs for Two-Stage Vector Search. 2026. \href{https://doi.org/10.83249/yb2s-3a88}{doi:10.83249/yb2s-3a88}.
+\bibitem{scifact} D. Wadden et al. Fact or Fiction: Verifying Scientific Claims. EMNLP, 2020. \arxiv{2004.14974}. \href{https://github.com/allenai/scifact/blob/master/doc/data.md}{Label specification}.
+\bibitem{scivectors} robro612. Frozen SciFact retrieval matrices. Hugging Face datasets
+\href{https://huggingface.co/datasets/robro612/scifact_answerai_colbert_small}{AnswerAI ColBERT small} (56439c5e),
+\href{https://huggingface.co/datasets/robro612/scifact_colbertv2}{ColBERTv2} (9e16164d), and
+\href{https://huggingface.co/datasets/robro612/scifact_bge_small_colbert_contrastive}{BGE small ColBERT contrastive} (0d2586f4).
+\bibitem{vidore} A. Loison et al. ViDoRe V3: A Comprehensive Evaluation of Retrieval Augmented Generation in Complex Real-World Scenarios. \href{https://aclanthology.org/2026.acl-long.755/}{ACL, 2026}.
+\bibitem{visualdata} ViDoRe. \href{https://huggingface.co/datasets/vidore/vidore_v3_computer_science}{V3 Computer Science annotations} (d5cc7588), based on OpenStax textbooks. WenxingZhu. \href{https://huggingface.co/datasets/WenxingZhu/vidore_v3_computer_science_embedding}{Precomputed ColQwen2 embeddings} (0e47796f).
+\bibitem{squad} P. Rajpurkar, J. Zhang, K. Lopyrev and P. Liang. \href{https://aclanthology.org/D16-1264/}{SQuAD: 100,000+ Questions for Machine Comprehension of Text}. EMNLP, 2016. \href{https://rajpurkar.github.io/SQuAD-explorer/}{Version 1.1 development dataset}.
+\bibitem{models} LightOn. \href{https://huggingface.co/lightonai/answerai-colbert-small-v1-onnx}{AnswerAI ColBERT small v1, FP32 ONNX export} (8a08e612). Xenova. \href{https://huggingface.co/Xenova/distilbert-base-cased-distilled-squad}{DistilBERT base cased distilled SQuAD, FP32 ONNX export} (bdbb0a5e).
+\bibitem{distilbert} V. Sanh et al. DistilBERT, a distilled version of BERT: smaller, faster, cheaper and lighter. 2019. \arxiv{1910.01108}.
+\end{thebibliography}
+\end{document}

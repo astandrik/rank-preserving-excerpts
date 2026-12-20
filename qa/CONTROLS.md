@@ -1,0 +1,5 @@
+# Additional controls recorded before inspecting SQuAD reader outcomes
+
+The layout check after optimization showed that only 85 of 307 feasible questions differ between protected and exact-cost matched plans. Many equal-cost plans may have arbitrarily small leading keys because the feasibility recurrence intentionally keeps the smallest key. As an additional stronger comparator, maximize the sum of retained MaxSim scores across the 10 documents under the exact same reader context length and the same preserved order. Also maximize that objective under the full 60% cap. Accuracy contrasts involving these rules are secondary. Do not change the primary contrast from PROTOCOL.md.
+
+For objective optimization, combine options across adjacent positions with a sorted scan and a maximum array indexed by remaining cost. Check by brute force on small tied synthetic instances in both exact-cost and cap modes. Compare any new answer inputs with the same frozen reader without changing previously scored pairs. Report the ceiling on exposure corresponding to a post-hoc labeled constraint in the gold source paragraph. This diagnostic cannot be used as a deployment policy.

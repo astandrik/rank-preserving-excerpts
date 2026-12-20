@@ -1,0 +1,4658 @@
+[
+ {
+  "i": 1,
+  "trials": [
+   {
+    "time": 3.883203625,
+    "calls": 224,
+    "tokens": 19547,
+    "content": 19221,
+    "value": 1275,
+    "rounds": 86,
+    "cap_calls": 211,
+    "solution": [
+     18,
+     6,
+     2,
+     14,
+     0,
+     3,
+     7,
+     0,
+     11,
+     0
+    ],
+    "method": "path",
+    "pass_id": 0
+   },
+   {
+    "time": 4.351385209,
+    "calls": 227,
+    "tokens": 20354,
+    "content": 20027,
+    "value": 1275,
+    "rounds": 227,
+    "cap_calls": 218,
+    "solution": [
+     18,
+     6,
+     2,
+     14,
+     0,
+     3,
+     7,
+     0,
+     11,
+     0
+    ],
+    "method": "last",
+    "pass_id": 0
+   },
+   {
+    "time": 4.300870834,
+    "calls": 227,
+    "tokens": 20354,
+    "content": 20027,
+    "value": 1275,
+    "rounds": 227,
+    "cap_calls": 218,
+    "solution": [
+     18,
+     6,
+     2,
+     14,
+     0,
+     3,
+     7,
+     0,
+     11,
+     0
+    ],
+    "method": "last",
+    "pass_id": 1
+   },
+   {
+    "time": 3.9255557500000005,
+    "calls": 224,
+    "tokens": 19547,
+    "content": 19221,
+    "value": 1275,
+    "rounds": 86,
+    "cap_calls": 211,
+    "solution": [
+     18,
+     6,
+     2,
+     14,
+     0,
+     3,
+     7,
+     0,
+     11,
+     0
+    ],
+    "method": "path",
+    "pass_id": 1
+   }
+  ]
+ },
+ {
+  "i": 13,
+  "trials": [
+   {
+    "time": 1.089026458,
+    "calls": 96,
+    "tokens": 4913,
+    "content": 4660,
+    "value": 746,
+    "rounds": 96,
+    "cap_calls": 85,
+    "solution": [
+     12,
+     1,
+     1,
+     27,
+     19,
+     26,
+     0,
+     0,
+     0,
+     11
+    ],
+    "method": "last",
+    "pass_id": 0
+   },
+   {
+    "time": 1.0428943750000002,
+    "calls": 98,
+    "tokens": 4841,
+    "content": 4583,
+    "value": 746,
+    "rounds": 23,
+    "cap_calls": 85,
+    "solution": [
+     12,
+     1,
+     1,
+     27,
+     19,
+     26,
+     0,
+     0,
+     0,
+     11
+    ],
+    "method": "path",
+    "pass_id": 0
+   },
+   {
+    "time": 1.0471785,
+    "calls": 98,
+    "tokens": 4841,
+    "content": 4583,
+    "value": 746,
+    "rounds": 23,
+    "cap_calls": 85,
+    "solution": [
+     12,
+     1,
+     1,
+     27,
+     19,
+     26,
+     0,
+     0,
+     0,
+     11
+    ],
+    "method": "path",
+    "pass_id": 1
+   },
+   {
+    "time": 1.1669740000000002,
+    "calls": 96,
+    "tokens": 4913,
+    "content": 4660,
+    "value": 746,
+    "rounds": 96,
+    "cap_calls": 85,
+    "solution": [
+     12,
+     1,
+     1,
+     27,
+     19,
+     26,
+     0,
+     0,
+     0,
+     11
+    ],
+    "method": "last",
+    "pass_id": 1
+   }
+  ]
+ },
+ {
+  "i": 25,
+  "trials": [
+   {
+    "time": 1.334379208,
+    "calls": 105,
+    "tokens": 5905,
+    "content": 5713,
+    "value": 825,
+    "rounds": 105,
+    "cap_calls": 102,
+    "solution": [
+     14,
+     25,
+     13,
+     6,
+     0,
+     2,
+     1,
+     0,
+     0,
+     2
+    ],
+    "method": "last",
+    "pass_id": 0
+   },
+   {
+    "time": 1.085778375,
+    "calls": 95,
+    "tokens": 5322,
+    "content": 5162,
+    "value": 825,
+    "rounds": 21,
+    "cap_calls": 79,
+    "solution": [
+     14,
+     25,
+     13,
+     6,
+     0,
+     2,
+     1,
+     0,
+     0,
+     2
+    ],
+    "method": "path",
+    "pass_id": 0
+   },
+   {
+    "time": 1.1257978750000002,
+    "calls": 95,
+    "tokens": 5322,
+    "content": 5162,
+    "value": 825,
+    "rounds": 21,
+    "cap_calls": 79,
+    "solution": [
+     14,
+     25,
+     13,
+     6,
+     0,
+     2,
+     1,
+     0,
+     0,
+     2
+    ],
+    "method": "path",
+    "pass_id": 1
+   },
+   {
+    "time": 1.4413119170000002,
+    "calls": 105,
+    "tokens": 5905,
+    "content": 5713,
+    "value": 825,
+    "rounds": 105,
+    "cap_calls": 102,
+    "solution": [
+     14,
+     25,
+     13,
+     6,
+     0,
+     2,
+     1,
+     0,
+     0,
+     2
+    ],
+    "method": "last",
+    "pass_id": 1
+   }
+  ]
+ },
+ {
+  "i": 37,
+  "trials": [
+   {
+    "time": 1.412250209,
+    "calls": 95,
+    "tokens": 6213,
+    "content": 6113,
+    "value": 998,
+    "rounds": 26,
+    "cap_calls": 91,
+    "solution": [
+     15,
+     0,
+     2,
+     2,
+     6,
+     2,
+     0,
+     0,
+     0,
+     5
+    ],
+    "method": "path",
+    "pass_id": 0
+   },
+   {
+    "time": 1.4620309580000002,
+    "calls": 95,
+    "tokens": 6213,
+    "content": 6113,
+    "value": 998,
+    "rounds": 95,
+    "cap_calls": 90,
+    "solution": [
+     15,
+     0,
+     2,
+     2,
+     6,
+     2,
+     0,
+     0,
+     0,
+     5
+    ],
+    "method": "last",
+    "pass_id": 0
+   },
+   {
+    "time": 1.360359708,
+    "calls": 95,
+    "tokens": 6213,
+    "content": 6113,
+    "value": 998,
+    "rounds": 95,
+    "cap_calls": 90,
+    "solution": [
+     15,
+     0,
+     2,
+     2,
+     6,
+     2,
+     0,
+     0,
+     0,
+     5
+    ],
+    "method": "last",
+    "pass_id": 1
+   },
+   {
+    "time": 1.2703822500000002,
+    "calls": 95,
+    "tokens": 6213,
+    "content": 6113,
+    "value": 998,
+    "rounds": 26,
+    "cap_calls": 91,
+    "solution": [
+     15,
+     0,
+     2,
+     2,
+     6,
+     2,
+     0,
+     0,
+     0,
+     5
+    ],
+    "method": "path",
+    "pass_id": 1
+   }
+  ]
+ },
+ {
+  "i": 49,
+  "trials": [
+   {
+    "time": 0.7249957920000001,
+    "calls": 65,
+    "tokens": 3501,
+    "content": 3502,
+    "value": 559,
+    "rounds": 65,
+    "cap_calls": 59,
+    "solution": [
+     1,
+     1,
+     8,
+     1,
+     5,
+     2,
+     0,
+     0,
+     1,
+     10
+    ],
+    "method": "last",
+    "pass_id": 0
+   },
+   {
+    "time": 0.7079056250000001,
+    "calls": 65,
+    "tokens": 3501,
+    "content": 3502,
+    "value": 559,
+    "rounds": 32,
+    "cap_calls": 41,
+    "solution": [
+     1,
+     1,
+     8,
+     1,
+     5,
+     2,
+     0,
+     0,
+     1,
+     10
+    ],
+    "method": "path",
+    "pass_id": 0
+   },
+   {
+    "time": 0.774162459,
+    "calls": 65,
+    "tokens": 3501,
+    "content": 3502,
+    "value": 559,
+    "rounds": 32,
+    "cap_calls": 41,
+    "solution": [
+     1,
+     1,
+     8,
+     1,
+     5,
+     2,
+     0,
+     0,
+     1,
+     10
+    ],
+    "method": "path",
+    "pass_id": 1
+   },
+   {
+    "time": 0.8046685,
+    "calls": 65,
+    "tokens": 3501,
+    "content": 3502,
+    "value": 559,
+    "rounds": 65,
+    "cap_calls": 59,
+    "solution": [
+     1,
+     1,
+     8,
+     1,
+     5,
+     2,
+     0,
+     0,
+     1,
+     10
+    ],
+    "method": "last",
+    "pass_id": 1
+   }
+  ]
+ },
+ {
+  "i": 61,
+  "trials": [
+   {
+    "time": 0.639892291,
+    "calls": 52,
+    "tokens": 2925,
+    "content": 2873,
+    "value": 838,
+    "rounds": 18,
+    "cap_calls": 52,
+    "solution": [
+     0,
+     0,
+     0,
+     1,
+     3,
+     1,
+     6,
+     32,
+     2,
+     2
+    ],
+    "method": "path",
+    "pass_id": 0
+   },
+   {
+    "time": 0.9237576670000001,
+    "calls": 65,
+    "tokens": 4416,
+    "content": 4333,
+    "value": 838,
+    "rounds": 65,
+    "cap_calls": 43,
+    "solution": [
+     0,
+     0,
+     0,
+     1,
+     3,
+     1,
+     6,
+     32,
+     2,
+     2
+    ],
+    "method": "last",
+    "pass_id": 0
+   },
+   {
+    "time": 0.93594825,
+    "calls": 65,
+    "tokens": 4416,
+    "content": 4333,
+    "value": 838,
+    "rounds": 65,
+    "cap_calls": 43,
+    "solution": [
+     0,
+     0,
+     0,
+     1,
+     3,
+     1,
+     6,
+     32,
+     2,
+     2
+    ],
+    "method": "last",
+    "pass_id": 1
+   },
+   {
+    "time": 0.6946871250000001,
+    "calls": 52,
+    "tokens": 2925,
+    "content": 2873,
+    "value": 838,
+    "rounds": 18,
+    "cap_calls": 52,
+    "solution": [
+     0,
+     0,
+     0,
+     1,
+     3,
+     1,
+     6,
+     32,
+     2,
+     2
+    ],
+    "method": "path",
+    "pass_id": 1
+   }
+  ]
+ },
+ {
+  "i": 73,
+  "trials": [
+   {
+    "time": 2.0249236660000003,
+    "calls": 128,
+    "tokens": 9054,
+    "content": 8846,
+    "value": 1020,
+    "rounds": 41,
+    "cap_calls": 121,
+    "solution": [
+     15,
+     12,
+     2,
+     2,
+     2,
+     14,
+     28,
+     24,
+     1,
+     5
+    ],
+    "method": "path",
+    "pass_id": 0
+   },
+   {
+    "time": 2.021246709,
+    "calls": 130,
+    "tokens": 9139,
+    "content": 8935,
+    "value": 1020,
+    "rounds": 130,
+    "cap_calls": 125,
+    "solution": [
+     15,
+     12,
+     2,
+     2,
+     2,
+     14,
+     28,
+     24,
+     1,
+     5
+    ],
+    "method": "last",
+    "pass_id": 0
+   },
+   {
+    "time": 1.9270745830000002,
+    "calls": 130,
+    "tokens": 9139,
+    "content": 8935,
+    "value": 1020,
+    "rounds": 130,
+    "cap_calls": 125,
+    "solution": [
+     15,
+     12,
+     2,
+     2,
+     2,
+     14,
+     28,
+     24,
+     1,
+     5
+    ],
+    "method": "last",
+    "pass_id": 1
+   },
+   {
+    "time": 1.8187888330000002,
+    "calls": 128,
+    "tokens": 9054,
+    "content": 8846,
+    "value": 1020,
+    "rounds": 41,
+    "cap_calls": 121,
+    "solution": [
+     15,
+     12,
+     2,
+     2,
+     2,
+     14,
+     28,
+     24,
+     1,
+     5
+    ],
+    "method": "path",
+    "pass_id": 1
+   }
+  ]
+ },
+ {
+  "i": 85,
+  "trials": [
+   {
+    "time": 0.844638042,
+    "calls": 71,
+    "tokens": 3949,
+    "content": 3838,
+    "value": 738,
+    "rounds": 71,
+    "cap_calls": 69,
+    "solution": [
+     2,
+     5,
+     13,
+     22,
+     0,
+     0,
+     1,
+     9,
+     10,
+     0
+    ],
+    "method": "last",
+    "pass_id": 0
+   },
+   {
+    "time": 0.8180180840000001,
+    "calls": 71,
+    "tokens": 3949,
+    "content": 3838,
+    "value": 738,
+    "rounds": 20,
+    "cap_calls": 66,
+    "solution": [
+     2,
+     5,
+     13,
+     22,
+     0,
+     0,
+     1,
+     9,
+     10,
+     0
+    ],
+    "method": "path",
+    "pass_id": 0
+   },
+   {
+    "time": 0.8962050410000001,
+    "calls": 71,
+    "tokens": 3949,
+    "content": 3838,
+    "value": 738,
+    "rounds": 20,
+    "cap_calls": 66,
+    "solution": [
+     2,
+     5,
+     13,
+     22,
+     0,
+     0,
+     1,
+     9,
+     10,
+     0
+    ],
+    "method": "path",
+    "pass_id": 1
+   },
+   {
+    "time": 0.925270083,
+    "calls": 71,
+    "tokens": 3949,
+    "content": 3838,
+    "value": 738,
+    "rounds": 71,
+    "cap_calls": 69,
+    "solution": [
+     2,
+     5,
+     13,
+     22,
+     0,
+     0,
+     1,
+     9,
+     10,
+     0
+    ],
+    "method": "last",
+    "pass_id": 1
+   }
+  ]
+ },
+ {
+  "i": 97,
+  "trials": [
+   {
+    "time": 1.0773151250000002,
+    "calls": 77,
+    "tokens": 4643,
+    "content": 4504,
+    "value": 744,
+    "rounds": 21,
+    "cap_calls": 32,
+    "solution": [
+     22,
+     1,
+     1,
+     0,
+     2,
+     0,
+     4,
+     4,
+     1,
+     3
+    ],
+    "method": "path",
+    "pass_id": 0
+   },
+   {
+    "time": 1.069764375,
+    "calls": 75,
+    "tokens": 4517,
+    "content": 4380,
+    "value": 744,
+    "rounds": 75,
+    "cap_calls": 75,
+    "solution": [
+     22,
+     1,
+     1,
+     0,
+     2,
+     0,
+     4,
+     4,
+     1,
+     3
+    ],
+    "method": "last",
+    "pass_id": 0
+   },
+   {
+    "time": 1.016708541,
+    "calls": 75,
+    "tokens": 4517,
+    "content": 4380,
+    "value": 744,
+    "rounds": 75,
+    "cap_calls": 75,
+    "solution": [
+     22,
+     1,
+     1,
+     0,
+     2,
+     0,
+     4,
+     4,
+     1,
+     3
+    ],
+    "method": "last",
+    "pass_id": 1
+   },
+   {
+    "time": 1.049483375,
+    "calls": 77,
+    "tokens": 4643,
+    "content": 4504,
+    "value": 744,
+    "rounds": 21,
+    "cap_calls": 32,
+    "solution": [
+     22,
+     1,
+     1,
+     0,
+     2,
+     0,
+     4,
+     4,
+     1,
+     3
+    ],
+    "method": "path",
+    "pass_id": 1
+   }
+  ]
+ },
+ {
+  "i": 109,
+  "trials": [
+   {
+    "time": 2.719378834,
+    "calls": 144,
+    "tokens": 11312,
+    "content": 11154,
+    "value": 733,
+    "rounds": 144,
+    "cap_calls": 131,
+    "solution": [
+     8,
+     1,
+     14,
+     18,
+     2,
+     5,
+     34,
+     0,
+     3,
+     18
+    ],
+    "method": "last",
+    "pass_id": 0
+   },
+   {
+    "time": 2.245766417,
+    "calls": 141,
+    "tokens": 11010,
+    "content": 10839,
+    "value": 733,
+    "rounds": 73,
+    "cap_calls": 85,
+    "solution": [
+     8,
+     1,
+     14,
+     18,
+     2,
+     5,
+     34,
+     0,
+     3,
+     18
+    ],
+    "method": "path",
+    "pass_id": 0
+   },
+   {
+    "time": 2.231258875,
+    "calls": 141,
+    "tokens": 11010,
+    "content": 10839,
+    "value": 733,
+    "rounds": 73,
+    "cap_calls": 85,
+    "solution": [
+     8,
+     1,
+     14,
+     18,
+     2,
+     5,
+     34,
+     0,
+     3,
+     18
+    ],
+    "method": "path",
+    "pass_id": 1
+   },
+   {
+    "time": 2.395552125,
+    "calls": 144,
+    "tokens": 11312,
+    "content": 11154,
+    "value": 733,
+    "rounds": 144,
+    "cap_calls": 131,
+    "solution": [
+     8,
+     1,
+     14,
+     18,
+     2,
+     5,
+     34,
+     0,
+     3,
+     18
+    ],
+    "method": "last",
+    "pass_id": 1
+   }
+  ]
+ },
+ {
+  "i": 121,
+  "trials": [
+   {
+    "time": 1.8190503750000002,
+    "calls": 129,
+    "tokens": 8474,
+    "content": 8382,
+    "value": 895,
+    "rounds": 37,
+    "cap_calls": 93,
+    "solution": [
+     1,
+     4,
+     14,
+     2,
+     7,
+     43,
+     0,
+     25,
+     0,
+     13
+    ],
+    "method": "path",
+    "pass_id": 0
+   },
+   {
+    "time": 1.8282557080000001,
+    "calls": 125,
+    "tokens": 7970,
+    "content": 7880,
+    "value": 895,
+    "rounds": 125,
+    "cap_calls": 117,
+    "solution": [
+     1,
+     4,
+     14,
+     2,
+     7,
+     43,
+     0,
+     25,
+     0,
+     13
+    ],
+    "method": "last",
+    "pass_id": 0
+   },
+   {
+    "time": 1.869027334,
+    "calls": 125,
+    "tokens": 7970,
+    "content": 7880,
+    "value": 895,
+    "rounds": 125,
+    "cap_calls": 117,
+    "solution": [
+     1,
+     4,
+     14,
+     2,
+     7,
+     43,
+     0,
+     25,
+     0,
+     13
+    ],
+    "method": "last",
+    "pass_id": 1
+   },
+   {
+    "time": 1.7657377920000001,
+    "calls": 129,
+    "tokens": 8474,
+    "content": 8382,
+    "value": 895,
+    "rounds": 37,
+    "cap_calls": 93,
+    "solution": [
+     1,
+     4,
+     14,
+     2,
+     7,
+     43,
+     0,
+     25,
+     0,
+     13
+    ],
+    "method": "path",
+    "pass_id": 1
+   }
+  ]
+ },
+ {
+  "i": 133,
+  "trials": [
+   {
+    "time": 1.1259533750000001,
+    "calls": 105,
+    "tokens": 5079,
+    "content": 4815,
+    "value": 503,
+    "rounds": 105,
+    "cap_calls": 86,
+    "solution": [
+     1,
+     2,
+     1,
+     1,
+     2,
+     12,
+     14,
+     1,
+     5,
+     9
+    ],
+    "method": "last",
+    "pass_id": 0
+   },
+   {
+    "time": 1.0351115830000002,
+    "calls": 101,
+    "tokens": 4535,
+    "content": 4292,
+    "value": 503,
+    "rounds": 27,
+    "cap_calls": 63,
+    "solution": [
+     1,
+     2,
+     1,
+     1,
+     2,
+     12,
+     14,
+     1,
+     5,
+     9
+    ],
+    "method": "path",
+    "pass_id": 0
+   },
+   {
+    "time": 1.230381375,
+    "calls": 101,
+    "tokens": 4535,
+    "content": 4292,
+    "value": 503,
+    "rounds": 27,
+    "cap_calls": 63,
+    "solution": [
+     1,
+     2,
+     1,
+     1,
+     2,
+     12,
+     14,
+     1,
+     5,
+     9
+    ],
+    "method": "path",
+    "pass_id": 1
+   },
+   {
+    "time": 1.2510635,
+    "calls": 105,
+    "tokens": 5079,
+    "content": 4815,
+    "value": 503,
+    "rounds": 105,
+    "cap_calls": 86,
+    "solution": [
+     1,
+     2,
+     1,
+     1,
+     2,
+     12,
+     14,
+     1,
+     5,
+     9
+    ],
+    "method": "last",
+    "pass_id": 1
+   }
+  ]
+ },
+ {
+  "i": 145,
+  "trials": [
+   {
+    "time": 1.513243625,
+    "calls": 101,
+    "tokens": 6708,
+    "content": 6662,
+    "value": 706,
+    "rounds": 37,
+    "cap_calls": 59,
+    "solution": [
+     1,
+     15,
+     3,
+     9,
+     3,
+     5,
+     3,
+     17,
+     9,
+     12
+    ],
+    "method": "path",
+    "pass_id": 0
+   },
+   {
+    "time": 1.4731637080000002,
+    "calls": 100,
+    "tokens": 6681,
+    "content": 6636,
+    "value": 706,
+    "rounds": 100,
+    "cap_calls": 52,
+    "solution": [
+     1,
+     15,
+     3,
+     9,
+     3,
+     5,
+     3,
+     17,
+     9,
+     12
+    ],
+    "method": "last",
+    "pass_id": 0
+   },
+   {
+    "time": 1.613325708,
+    "calls": 100,
+    "tokens": 6681,
+    "content": 6636,
+    "value": 706,
+    "rounds": 100,
+    "cap_calls": 52,
+    "solution": [
+     1,
+     15,
+     3,
+     9,
+     3,
+     5,
+     3,
+     17,
+     9,
+     12
+    ],
+    "method": "last",
+    "pass_id": 1
+   },
+   {
+    "time": 1.684657875,
+    "calls": 101,
+    "tokens": 6708,
+    "content": 6662,
+    "value": 706,
+    "rounds": 37,
+    "cap_calls": 59,
+    "solution": [
+     1,
+     15,
+     3,
+     9,
+     3,
+     5,
+     3,
+     17,
+     9,
+     12
+    ],
+    "method": "path",
+    "pass_id": 1
+   }
+  ]
+ },
+ {
+  "i": 157,
+  "trials": [
+   {
+    "time": 2.9995868330000004,
+    "calls": 194,
+    "tokens": 11572,
+    "content": 11140,
+    "value": 825,
+    "rounds": 57,
+    "cap_calls": 136,
+    "solution": [
+     35,
+     11,
+     5,
+     19,
+     0,
+     0,
+     35,
+     4,
+     1,
+     0
+    ],
+    "method": "path",
+    "pass_id": 0
+   },
+   {
+    "time": 2.7911207080000002,
+    "calls": 191,
+    "tokens": 11592,
+    "content": 11140,
+    "value": 825,
+    "rounds": 191,
+    "cap_calls": 191,
+    "solution": [
+     35,
+     11,
+     5,
+     19,
+     0,
+     0,
+     35,
+     4,
+     1,
+     0
+    ],
+    "method": "last",
+    "pass_id": 0
+   },
+   {
+    "time": 2.658393625,
+    "calls": 191,
+    "tokens": 11592,
+    "content": 11140,
+    "value": 825,
+    "rounds": 191,
+    "cap_calls": 191,
+    "solution": [
+     35,
+     11,
+     5,
+     19,
+     0,
+     0,
+     35,
+     4,
+     1,
+     0
+    ],
+    "method": "last",
+    "pass_id": 1
+   },
+   {
+    "time": 2.6474465,
+    "calls": 194,
+    "tokens": 11572,
+    "content": 11140,
+    "value": 825,
+    "rounds": 57,
+    "cap_calls": 136,
+    "solution": [
+     35,
+     11,
+     5,
+     19,
+     0,
+     0,
+     35,
+     4,
+     1,
+     0
+    ],
+    "method": "path",
+    "pass_id": 1
+   }
+  ]
+ },
+ {
+  "i": 169,
+  "trials": [
+   {
+    "time": 1.479272291,
+    "calls": 105,
+    "tokens": 6461,
+    "content": 6312,
+    "value": 932,
+    "rounds": 34,
+    "cap_calls": 105,
+    "solution": [
+     1,
+     31,
+     16,
+     13,
+     9,
+     13,
+     4,
+     0,
+     4,
+     0
+    ],
+    "method": "path",
+    "pass_id": 0
+   },
+   {
+    "time": 1.5374899160000002,
+    "calls": 106,
+    "tokens": 6768,
+    "content": 6616,
+    "value": 932,
+    "rounds": 106,
+    "cap_calls": 106,
+    "solution": [
+     1,
+     31,
+     16,
+     13,
+     9,
+     13,
+     4,
+     0,
+     4,
+     0
+    ],
+    "method": "last",
+    "pass_id": 0
+   },
+   {
+    "time": 1.4785235,
+    "calls": 106,
+    "tokens": 6768,
+    "content": 6616,
+    "value": 932,
+    "rounds": 106,
+    "cap_calls": 106,
+    "solution": [
+     1,
+     31,
+     16,
+     13,
+     9,
+     13,
+     4,
+     0,
+     4,
+     0
+    ],
+    "method": "last",
+    "pass_id": 1
+   },
+   {
+    "time": 1.4134239590000002,
+    "calls": 105,
+    "tokens": 6461,
+    "content": 6312,
+    "value": 932,
+    "rounds": 34,
+    "cap_calls": 105,
+    "solution": [
+     1,
+     31,
+     16,
+     13,
+     9,
+     13,
+     4,
+     0,
+     4,
+     0
+    ],
+    "method": "path",
+    "pass_id": 1
+   }
+  ]
+ },
+ {
+  "i": 181,
+  "trials": [
+   {
+    "time": 2.514589625,
+    "calls": 156,
+    "tokens": 12140,
+    "content": 11902,
+    "value": 730,
+    "rounds": 156,
+    "cap_calls": 152,
+    "solution": [
+     49,
+     14,
+     2,
+     5,
+     1,
+     12,
+     9,
+     2,
+     15,
+     3
+    ],
+    "method": "last",
+    "pass_id": 0
+   },
+   {
+    "time": 2.411475792,
+    "calls": 149,
+    "tokens": 11085,
+    "content": 10849,
+    "value": 730,
+    "rounds": 48,
+    "cap_calls": 80,
+    "solution": [
+     49,
+     14,
+     2,
+     5,
+     1,
+     12,
+     9,
+     2,
+     15,
+     3
+    ],
+    "method": "path",
+    "pass_id": 0
+   },
+   {
+    "time": 2.4213865,
+    "calls": 149,
+    "tokens": 11085,
+    "content": 10849,
+    "value": 730,
+    "rounds": 48,
+    "cap_calls": 80,
+    "solution": [
+     49,
+     14,
+     2,
+     5,
+     1,
+     12,
+     9,
+     2,
+     15,
+     3
+    ],
+    "method": "path",
+    "pass_id": 1
+   },
+   {
+    "time": 2.6666272500000003,
+    "calls": 156,
+    "tokens": 12140,
+    "content": 11902,
+    "value": 730,
+    "rounds": 156,
+    "cap_calls": 152,
+    "solution": [
+     49,
+     14,
+     2,
+     5,
+     1,
+     12,
+     9,
+     2,
+     15,
+     3
+    ],
+    "method": "last",
+    "pass_id": 1
+   }
+  ]
+ },
+ {
+  "i": 193,
+  "trials": [
+   {
+    "time": 3.5443369170000003,
+    "calls": 208,
+    "tokens": 14781,
+    "content": 14524,
+    "value": 1361,
+    "rounds": 49,
+    "cap_calls": 176,
+    "solution": [
+     1,
+     2,
+     11,
+     0,
+     4,
+     5,
+     0,
+     0,
+     34,
+     4
+    ],
+    "method": "path",
+    "pass_id": 0
+   },
+   {
+    "time": 3.3774264580000004,
+    "calls": 204,
+    "tokens": 14291,
+    "content": 14035,
+    "value": 1361,
+    "rounds": 204,
+    "cap_calls": 191,
+    "solution": [
+     1,
+     2,
+     11,
+     0,
+     4,
+     5,
+     0,
+     0,
+     34,
+     4
+    ],
+    "method": "last",
+    "pass_id": 0
+   },
+   {
+    "time": 3.5057852090000003,
+    "calls": 204,
+    "tokens": 14291,
+    "content": 14035,
+    "value": 1361,
+    "rounds": 204,
+    "cap_calls": 191,
+    "solution": [
+     1,
+     2,
+     11,
+     0,
+     4,
+     5,
+     0,
+     0,
+     34,
+     4
+    ],
+    "method": "last",
+    "pass_id": 1
+   },
+   {
+    "time": 3.321467084,
+    "calls": 208,
+    "tokens": 14781,
+    "content": 14524,
+    "value": 1361,
+    "rounds": 49,
+    "cap_calls": 176,
+    "solution": [
+     1,
+     2,
+     11,
+     0,
+     4,
+     5,
+     0,
+     0,
+     34,
+     4
+    ],
+    "method": "path",
+    "pass_id": 1
+   }
+  ]
+ },
+ {
+  "i": 205,
+  "trials": [
+   {
+    "time": 1.049356584,
+    "calls": 92,
+    "tokens": 4630,
+    "content": 4603,
+    "value": 667,
+    "rounds": 17,
+    "cap_calls": 87,
+    "solution": [
+     1,
+     4,
+     27,
+     2,
+     4,
+     1,
+     4,
+     1,
+     2,
+     30
+    ],
+    "method": "path",
+    "pass_id": 0
+   },
+   {
+    "time": 1.314442334,
+    "calls": 104,
+    "tokens": 5786,
+    "content": 5773,
+    "value": 667,
+    "rounds": 104,
+    "cap_calls": 41,
+    "solution": [
+     1,
+     4,
+     27,
+     2,
+     4,
+     1,
+     4,
+     1,
+     2,
+     30
+    ],
+    "method": "last",
+    "pass_id": 0
+   },
+   {
+    "time": 1.305400375,
+    "calls": 104,
+    "tokens": 5786,
+    "content": 5773,
+    "value": 667,
+    "rounds": 104,
+    "cap_calls": 41,
+    "solution": [
+     1,
+     4,
+     27,
+     2,
+     4,
+     1,
+     4,
+     1,
+     2,
+     30
+    ],
+    "method": "last",
+    "pass_id": 1
+   },
+   {
+    "time": 1.070176583,
+    "calls": 92,
+    "tokens": 4630,
+    "content": 4603,
+    "value": 667,
+    "rounds": 17,
+    "cap_calls": 87,
+    "solution": [
+     1,
+     4,
+     27,
+     2,
+     4,
+     1,
+     4,
+     1,
+     2,
+     30
+    ],
+    "method": "path",
+    "pass_id": 1
+   }
+  ]
+ },
+ {
+  "i": 217,
+  "trials": [
+   {
+    "time": 1.559992958,
+    "calls": 114,
+    "tokens": 6763,
+    "content": 6616,
+    "value": 958,
+    "rounds": 114,
+    "cap_calls": 114,
+    "solution": [
+     1,
+     4,
+     9,
+     0,
+     8,
+     5,
+     3,
+     8,
+     5,
+     0
+    ],
+    "method": "last",
+    "pass_id": 0
+   },
+   {
+    "time": 1.521562958,
+    "calls": 113,
+    "tokens": 6623,
+    "content": 6472,
+    "value": 958,
+    "rounds": 43,
+    "cap_calls": 113,
+    "solution": [
+     1,
+     4,
+     9,
+     0,
+     8,
+     5,
+     3,
+     8,
+     5,
+     0
+    ],
+    "method": "path",
+    "pass_id": 0
+   },
+   {
+    "time": 1.5461529580000002,
+    "calls": 113,
+    "tokens": 6623,
+    "content": 6472,
+    "value": 958,
+    "rounds": 43,
+    "cap_calls": 113,
+    "solution": [
+     1,
+     4,
+     9,
+     0,
+     8,
+     5,
+     3,
+     8,
+     5,
+     0
+    ],
+    "method": "path",
+    "pass_id": 1
+   },
+   {
+    "time": 1.592869625,
+    "calls": 114,
+    "tokens": 6763,
+    "content": 6616,
+    "value": 958,
+    "rounds": 114,
+    "cap_calls": 114,
+    "solution": [
+     1,
+     4,
+     9,
+     0,
+     8,
+     5,
+     3,
+     8,
+     5,
+     0
+    ],
+    "method": "last",
+    "pass_id": 1
+   }
+  ]
+ },
+ {
+  "i": 229,
+  "trials": [
+   {
+    "time": 0.8647754580000001,
+    "calls": 82,
+    "tokens": 3846,
+    "content": 3723,
+    "value": 545,
+    "rounds": 30,
+    "cap_calls": 22,
+    "solution": [
+     1,
+     9,
+     5,
+     1,
+     16,
+     5,
+     3,
+     66,
+     33,
+     2
+    ],
+    "method": "path",
+    "pass_id": 0
+   },
+   {
+    "time": 1.060764041,
+    "calls": 94,
+    "tokens": 4488,
+    "content": 4335,
+    "value": 545,
+    "rounds": 94,
+    "cap_calls": 56,
+    "solution": [
+     1,
+     9,
+     5,
+     1,
+     16,
+     5,
+     3,
+     66,
+     33,
+     2
+    ],
+    "method": "last",
+    "pass_id": 0
+   },
+   {
+    "time": 1.2481614170000002,
+    "calls": 94,
+    "tokens": 4488,
+    "content": 4335,
+    "value": 545,
+    "rounds": 94,
+    "cap_calls": 56,
+    "solution": [
+     1,
+     9,
+     5,
+     1,
+     16,
+     5,
+     3,
+     66,
+     33,
+     2
+    ],
+    "method": "last",
+    "pass_id": 1
+   },
+   {
+    "time": 0.9617750420000001,
+    "calls": 82,
+    "tokens": 3846,
+    "content": 3723,
+    "value": 545,
+    "rounds": 30,
+    "cap_calls": 22,
+    "solution": [
+     1,
+     9,
+     5,
+     1,
+     16,
+     5,
+     3,
+     66,
+     33,
+     2
+    ],
+    "method": "path",
+    "pass_id": 1
+   }
+  ]
+ },
+ {
+  "i": 241,
+  "trials": [
+   {
+    "time": 2.4180616670000004,
+    "calls": 159,
+    "tokens": 10470,
+    "content": 10529,
+    "value": 976,
+    "rounds": 159,
+    "cap_calls": 153,
+    "solution": [
+     11,
+     13,
+     5,
+     4,
+     3,
+     7,
+     8,
+     0,
+     0,
+     5
+    ],
+    "method": "last",
+    "pass_id": 0
+   },
+   {
+    "time": 2.220103125,
+    "calls": 160,
+    "tokens": 10123,
+    "content": 10110,
+    "value": 976,
+    "rounds": 50,
+    "cap_calls": 117,
+    "solution": [
+     11,
+     13,
+     5,
+     4,
+     3,
+     7,
+     8,
+     0,
+     0,
+     5
+    ],
+    "method": "path",
+    "pass_id": 0
+   },
+   {
+    "time": 2.1950130420000002,
+    "calls": 160,
+    "tokens": 10123,
+    "content": 10110,
+    "value": 976,
+    "rounds": 50,
+    "cap_calls": 117,
+    "solution": [
+     11,
+     13,
+     5,
+     4,
+     3,
+     7,
+     8,
+     0,
+     0,
+     5
+    ],
+    "method": "path",
+    "pass_id": 1
+   },
+   {
+    "time": 2.388124041,
+    "calls": 159,
+    "tokens": 10470,
+    "content": 10529,
+    "value": 976,
+    "rounds": 159,
+    "cap_calls": 153,
+    "solution": [
+     11,
+     13,
+     5,
+     4,
+     3,
+     7,
+     8,
+     0,
+     0,
+     5
+    ],
+    "method": "last",
+    "pass_id": 1
+   }
+  ]
+ },
+ {
+  "i": 253,
+  "trials": [
+   {
+    "time": 1.8185104580000002,
+    "calls": 127,
+    "tokens": 7762,
+    "content": 7699,
+    "value": 828,
+    "rounds": 127,
+    "cap_calls": 126,
+    "solution": [
+     1,
+     1,
+     9,
+     0,
+     18,
+     7,
+     2,
+     24,
+     0,
+     0
+    ],
+    "method": "last",
+    "pass_id": 0
+   },
+   {
+    "time": 1.86066975,
+    "calls": 130,
+    "tokens": 8135,
+    "content": 8078,
+    "value": 828,
+    "rounds": 49,
+    "cap_calls": 100,
+    "solution": [
+     1,
+     1,
+     9,
+     0,
+     18,
+     7,
+     2,
+     24,
+     0,
+     0
+    ],
+    "method": "path",
+    "pass_id": 0
+   },
+   {
+    "time": 1.7204107080000002,
+    "calls": 130,
+    "tokens": 8135,
+    "content": 8078,
+    "value": 828,
+    "rounds": 49,
+    "cap_calls": 100,
+    "solution": [
+     1,
+     1,
+     9,
+     0,
+     18,
+     7,
+     2,
+     24,
+     0,
+     0
+    ],
+    "method": "path",
+    "pass_id": 1
+   },
+   {
+    "time": 1.580811042,
+    "calls": 127,
+    "tokens": 7762,
+    "content": 7699,
+    "value": 828,
+    "rounds": 127,
+    "cap_calls": 126,
+    "solution": [
+     1,
+     1,
+     9,
+     0,
+     18,
+     7,
+     2,
+     24,
+     0,
+     0
+    ],
+    "method": "last",
+    "pass_id": 1
+   }
+  ]
+ },
+ {
+  "i": 265,
+  "trials": [
+   {
+    "time": 2.4249959590000003,
+    "calls": 167,
+    "tokens": 12089,
+    "content": 12039,
+    "value": 1567,
+    "rounds": 54,
+    "cap_calls": 111,
+    "solution": [
+     18,
+     14,
+     48,
+     62,
+     0,
+     0,
+     12,
+     0,
+     0,
+     0
+    ],
+    "method": "path",
+    "pass_id": 0
+   },
+   {
+    "time": 2.8171446660000004,
+    "calls": 173,
+    "tokens": 13483,
+    "content": 13469,
+    "value": 1567,
+    "rounds": 173,
+    "cap_calls": 107,
+    "solution": [
+     18,
+     14,
+     48,
+     62,
+     0,
+     0,
+     12,
+     0,
+     0,
+     0
+    ],
+    "method": "last",
+    "pass_id": 0
+   },
+   {
+    "time": 2.948144,
+    "calls": 173,
+    "tokens": 13483,
+    "content": 13469,
+    "value": 1567,
+    "rounds": 173,
+    "cap_calls": 107,
+    "solution": [
+     18,
+     14,
+     48,
+     62,
+     0,
+     0,
+     12,
+     0,
+     0,
+     0
+    ],
+    "method": "last",
+    "pass_id": 1
+   },
+   {
+    "time": 2.521350791,
+    "calls": 167,
+    "tokens": 12089,
+    "content": 12039,
+    "value": 1567,
+    "rounds": 54,
+    "cap_calls": 111,
+    "solution": [
+     18,
+     14,
+     48,
+     62,
+     0,
+     0,
+     12,
+     0,
+     0,
+     0
+    ],
+    "method": "path",
+    "pass_id": 1
+   }
+  ]
+ },
+ {
+  "i": 277,
+  "trials": [
+   {
+    "time": 2.505533084,
+    "calls": 164,
+    "tokens": 11807,
+    "content": 11541,
+    "value": 1060,
+    "rounds": 164,
+    "cap_calls": 158,
+    "solution": [
+     1,
+     3,
+     53,
+     1,
+     3,
+     0,
+     4,
+     0,
+     1,
+     0
+    ],
+    "method": "last",
+    "pass_id": 0
+   },
+   {
+    "time": 2.4506798340000002,
+    "calls": 160,
+    "tokens": 11110,
+    "content": 10860,
+    "value": 1060,
+    "rounds": 45,
+    "cap_calls": 160,
+    "solution": [
+     1,
+     3,
+     53,
+     1,
+     3,
+     0,
+     4,
+     0,
+     1,
+     0
+    ],
+    "method": "path",
+    "pass_id": 0
+   },
+   {
+    "time": 2.511043833,
+    "calls": 160,
+    "tokens": 11110,
+    "content": 10860,
+    "value": 1060,
+    "rounds": 45,
+    "cap_calls": 160,
+    "solution": [
+     1,
+     3,
+     53,
+     1,
+     3,
+     0,
+     4,
+     0,
+     1,
+     0
+    ],
+    "method": "path",
+    "pass_id": 1
+   },
+   {
+    "time": 2.47597675,
+    "calls": 164,
+    "tokens": 11807,
+    "content": 11541,
+    "value": 1060,
+    "rounds": 164,
+    "cap_calls": 158,
+    "solution": [
+     1,
+     3,
+     53,
+     1,
+     3,
+     0,
+     4,
+     0,
+     1,
+     0
+    ],
+    "method": "last",
+    "pass_id": 1
+   }
+  ]
+ },
+ {
+  "i": 289,
+  "trials": [
+   {
+    "time": 1.6130132080000001,
+    "calls": 102,
+    "tokens": 7719,
+    "content": 7472,
+    "value": 1252,
+    "rounds": 28,
+    "cap_calls": 81,
+    "solution": [
+     1,
+     1,
+     5,
+     0,
+     0,
+     8,
+     0,
+     0,
+     8,
+     0
+    ],
+    "method": "path",
+    "pass_id": 0
+   },
+   {
+    "time": 1.626375291,
+    "calls": 102,
+    "tokens": 7719,
+    "content": 7472,
+    "value": 1252,
+    "rounds": 102,
+    "cap_calls": 79,
+    "solution": [
+     1,
+     1,
+     5,
+     0,
+     0,
+     8,
+     0,
+     0,
+     8,
+     0
+    ],
+    "method": "last",
+    "pass_id": 0
+   },
+   {
+    "time": 1.6678671250000001,
+    "calls": 102,
+    "tokens": 7719,
+    "content": 7472,
+    "value": 1252,
+    "rounds": 102,
+    "cap_calls": 79,
+    "solution": [
+     1,
+     1,
+     5,
+     0,
+     0,
+     8,
+     0,
+     0,
+     8,
+     0
+    ],
+    "method": "last",
+    "pass_id": 1
+   },
+   {
+    "time": 1.603720875,
+    "calls": 102,
+    "tokens": 7719,
+    "content": 7472,
+    "value": 1252,
+    "rounds": 28,
+    "cap_calls": 81,
+    "solution": [
+     1,
+     1,
+     5,
+     0,
+     0,
+     8,
+     0,
+     0,
+     8,
+     0
+    ],
+    "method": "path",
+    "pass_id": 1
+   }
+  ]
+ },
+ {
+  "i": 301,
+  "trials": [
+   {
+    "time": 1.6618255830000002,
+    "calls": 132,
+    "tokens": 8113,
+    "content": 7960,
+    "value": 930,
+    "rounds": 132,
+    "cap_calls": 123,
+    "solution": [
+     8,
+     1,
+     6,
+     2,
+     7,
+     4,
+     1,
+     16,
+     2,
+     0
+    ],
+    "method": "last",
+    "pass_id": 0
+   },
+   {
+    "time": 1.6459654170000002,
+    "calls": 127,
+    "tokens": 7696,
+    "content": 7547,
+    "value": 930,
+    "rounds": 48,
+    "cap_calls": 95,
+    "solution": [
+     8,
+     1,
+     6,
+     2,
+     7,
+     4,
+     1,
+     16,
+     2,
+     0
+    ],
+    "method": "path",
+    "pass_id": 0
+   },
+   {
+    "time": 1.661433125,
+    "calls": 127,
+    "tokens": 7696,
+    "content": 7547,
+    "value": 930,
+    "rounds": 48,
+    "cap_calls": 95,
+    "solution": [
+     8,
+     1,
+     6,
+     2,
+     7,
+     4,
+     1,
+     16,
+     2,
+     0
+    ],
+    "method": "path",
+    "pass_id": 1
+   },
+   {
+    "time": 1.791185625,
+    "calls": 132,
+    "tokens": 8113,
+    "content": 7960,
+    "value": 930,
+    "rounds": 132,
+    "cap_calls": 123,
+    "solution": [
+     8,
+     1,
+     6,
+     2,
+     7,
+     4,
+     1,
+     16,
+     2,
+     0
+    ],
+    "method": "last",
+    "pass_id": 1
+   }
+  ]
+ },
+ {
+  "i": 313,
+  "trials": [
+   {
+    "time": 0.7928495000000001,
+    "calls": 66,
+    "tokens": 3445,
+    "content": 3296,
+    "value": 695,
+    "rounds": 66,
+    "cap_calls": 34,
+    "solution": [
+     1,
+     9,
+     0,
+     0,
+     2,
+     1,
+     30,
+     18,
+     0,
+     4
+    ],
+    "method": "last",
+    "pass_id": 0
+   },
+   {
+    "time": 0.7778564170000001,
+    "calls": 64,
+    "tokens": 3309,
+    "content": 3166,
+    "value": 695,
+    "rounds": 15,
+    "cap_calls": 61,
+    "solution": [
+     1,
+     9,
+     0,
+     0,
+     2,
+     1,
+     30,
+     18,
+     0,
+     4
+    ],
+    "method": "path",
+    "pass_id": 0
+   },
+   {
+    "time": 0.7411619580000001,
+    "calls": 64,
+    "tokens": 3309,
+    "content": 3166,
+    "value": 695,
+    "rounds": 15,
+    "cap_calls": 61,
+    "solution": [
+     1,
+     9,
+     0,
+     0,
+     2,
+     1,
+     30,
+     18,
+     0,
+     4
+    ],
+    "method": "path",
+    "pass_id": 1
+   },
+   {
+    "time": 0.79606575,
+    "calls": 66,
+    "tokens": 3445,
+    "content": 3296,
+    "value": 695,
+    "rounds": 66,
+    "cap_calls": 34,
+    "solution": [
+     1,
+     9,
+     0,
+     0,
+     2,
+     1,
+     30,
+     18,
+     0,
+     4
+    ],
+    "method": "last",
+    "pass_id": 1
+   }
+  ]
+ },
+ {
+  "i": 325,
+  "trials": [
+   {
+    "time": 2.8155866250000003,
+    "calls": 176,
+    "tokens": 13541,
+    "content": 13738,
+    "value": 995,
+    "rounds": 45,
+    "cap_calls": 175,
+    "solution": [
+     15,
+     1,
+     4,
+     19,
+     0,
+     3,
+     14,
+     2,
+     0,
+     0
+    ],
+    "method": "path",
+    "pass_id": 0
+   },
+   {
+    "time": 2.904342208,
+    "calls": 178,
+    "tokens": 13900,
+    "content": 14108,
+    "value": 995,
+    "rounds": 178,
+    "cap_calls": 177,
+    "solution": [
+     15,
+     1,
+     4,
+     19,
+     0,
+     3,
+     14,
+     2,
+     0,
+     0
+    ],
+    "method": "last",
+    "pass_id": 0
+   },
+   {
+    "time": 2.999342834,
+    "calls": 178,
+    "tokens": 13900,
+    "content": 14108,
+    "value": 995,
+    "rounds": 178,
+    "cap_calls": 177,
+    "solution": [
+     15,
+     1,
+     4,
+     19,
+     0,
+     3,
+     14,
+     2,
+     0,
+     0
+    ],
+    "method": "last",
+    "pass_id": 1
+   },
+   {
+    "time": 2.8313780000000004,
+    "calls": 176,
+    "tokens": 13541,
+    "content": 13738,
+    "value": 995,
+    "rounds": 45,
+    "cap_calls": 175,
+    "solution": [
+     15,
+     1,
+     4,
+     19,
+     0,
+     3,
+     14,
+     2,
+     0,
+     0
+    ],
+    "method": "path",
+    "pass_id": 1
+   }
+  ]
+ },
+ {
+  "i": 337,
+  "trials": [
+   {
+    "time": 2.161097583,
+    "calls": 142,
+    "tokens": 10255,
+    "content": 9951,
+    "value": 1246,
+    "rounds": 28,
+    "cap_calls": 134,
+    "solution": [
+     4,
+     15,
+     8,
+     4,
+     0,
+     18,
+     9,
+     2,
+     5,
+     6
+    ],
+    "method": "path",
+    "pass_id": 0
+   },
+   {
+    "time": 2.388024875,
+    "calls": 150,
+    "tokens": 11248,
+    "content": 10947,
+    "value": 1246,
+    "rounds": 150,
+    "cap_calls": 148,
+    "solution": [
+     4,
+     15,
+     8,
+     4,
+     0,
+     18,
+     9,
+     2,
+     5,
+     6
+    ],
+    "method": "last",
+    "pass_id": 0
+   },
+   {
+    "time": 2.530232125,
+    "calls": 150,
+    "tokens": 11248,
+    "content": 10947,
+    "value": 1246,
+    "rounds": 150,
+    "cap_calls": 148,
+    "solution": [
+     4,
+     15,
+     8,
+     4,
+     0,
+     18,
+     9,
+     2,
+     5,
+     6
+    ],
+    "method": "last",
+    "pass_id": 1
+   },
+   {
+    "time": 2.264190375,
+    "calls": 142,
+    "tokens": 10255,
+    "content": 9951,
+    "value": 1246,
+    "rounds": 28,
+    "cap_calls": 134,
+    "solution": [
+     4,
+     15,
+     8,
+     4,
+     0,
+     18,
+     9,
+     2,
+     5,
+     6
+    ],
+    "method": "path",
+    "pass_id": 1
+   }
+  ]
+ },
+ {
+  "i": 349,
+  "trials": [
+   {
+    "time": 1.279725291,
+    "calls": 116,
+    "tokens": 5949,
+    "content": 5757,
+    "value": 731,
+    "rounds": 27,
+    "cap_calls": 100,
+    "solution": [
+     12,
+     9,
+     17,
+     26,
+     15,
+     0,
+     3,
+     8,
+     16,
+     12
+    ],
+    "method": "path",
+    "pass_id": 0
+   },
+   {
+    "time": 1.4408155,
+    "calls": 121,
+    "tokens": 6485,
+    "content": 6288,
+    "value": 731,
+    "rounds": 121,
+    "cap_calls": 103,
+    "solution": [
+     12,
+     9,
+     17,
+     26,
+     15,
+     0,
+     3,
+     8,
+     16,
+     12
+    ],
+    "method": "last",
+    "pass_id": 0
+   },
+   {
+    "time": 1.4412325830000001,
+    "calls": 121,
+    "tokens": 6485,
+    "content": 6288,
+    "value": 731,
+    "rounds": 121,
+    "cap_calls": 103,
+    "solution": [
+     12,
+     9,
+     17,
+     26,
+     15,
+     0,
+     3,
+     8,
+     16,
+     12
+    ],
+    "method": "last",
+    "pass_id": 1
+   },
+   {
+    "time": 1.487661125,
+    "calls": 116,
+    "tokens": 5949,
+    "content": 5757,
+    "value": 731,
+    "rounds": 27,
+    "cap_calls": 100,
+    "solution": [
+     12,
+     9,
+     17,
+     26,
+     15,
+     0,
+     3,
+     8,
+     16,
+     12
+    ],
+    "method": "path",
+    "pass_id": 1
+   }
+  ]
+ },
+ {
+  "i": 361,
+  "trials": [
+   {
+    "time": 0.6160780840000001,
+    "calls": 60,
+    "tokens": 2403,
+    "content": 2282,
+    "value": 689,
+    "rounds": 60,
+    "cap_calls": 60,
+    "solution": [
+     18,
+     1,
+     9,
+     2,
+     1,
+     9,
+     1,
+     0,
+     0,
+     0
+    ],
+    "method": "last",
+    "pass_id": 0
+   },
+   {
+    "time": 0.609886833,
+    "calls": 60,
+    "tokens": 2403,
+    "content": 2282,
+    "value": 689,
+    "rounds": 14,
+    "cap_calls": 58,
+    "solution": [
+     18,
+     1,
+     9,
+     2,
+     1,
+     9,
+     1,
+     0,
+     0,
+     0
+    ],
+    "method": "path",
+    "pass_id": 0
+   },
+   {
+    "time": 0.62214375,
+    "calls": 60,
+    "tokens": 2403,
+    "content": 2282,
+    "value": 689,
+    "rounds": 14,
+    "cap_calls": 58,
+    "solution": [
+     18,
+     1,
+     9,
+     2,
+     1,
+     9,
+     1,
+     0,
+     0,
+     0
+    ],
+    "method": "path",
+    "pass_id": 1
+   },
+   {
+    "time": 0.604292083,
+    "calls": 60,
+    "tokens": 2403,
+    "content": 2282,
+    "value": 689,
+    "rounds": 60,
+    "cap_calls": 60,
+    "solution": [
+     18,
+     1,
+     9,
+     2,
+     1,
+     9,
+     1,
+     0,
+     0,
+     0
+    ],
+    "method": "last",
+    "pass_id": 1
+   }
+  ]
+ },
+ {
+  "i": 373,
+  "trials": [
+   {
+    "time": 2.065823708,
+    "calls": 153,
+    "tokens": 9145,
+    "content": 8925,
+    "value": 903,
+    "rounds": 153,
+    "cap_calls": 121,
+    "solution": [
+     14,
+     0,
+     2,
+     7,
+     7,
+     1,
+     6,
+     5,
+     0,
+     42
+    ],
+    "method": "last",
+    "pass_id": 0
+   },
+   {
+    "time": 2.071089542,
+    "calls": 154,
+    "tokens": 9182,
+    "content": 8959,
+    "value": 903,
+    "rounds": 32,
+    "cap_calls": 132,
+    "solution": [
+     14,
+     0,
+     2,
+     7,
+     7,
+     1,
+     6,
+     5,
+     0,
+     42
+    ],
+    "method": "path",
+    "pass_id": 0
+   },
+   {
+    "time": 2.178707,
+    "calls": 154,
+    "tokens": 9182,
+    "content": 8959,
+    "value": 903,
+    "rounds": 32,
+    "cap_calls": 132,
+    "solution": [
+     14,
+     0,
+     2,
+     7,
+     7,
+     1,
+     6,
+     5,
+     0,
+     42
+    ],
+    "method": "path",
+    "pass_id": 1
+   },
+   {
+    "time": 2.17294075,
+    "calls": 153,
+    "tokens": 9145,
+    "content": 8925,
+    "value": 903,
+    "rounds": 153,
+    "cap_calls": 121,
+    "solution": [
+     14,
+     0,
+     2,
+     7,
+     7,
+     1,
+     6,
+     5,
+     0,
+     42
+    ],
+    "method": "last",
+    "pass_id": 1
+   }
+  ]
+ },
+ {
+  "i": 385,
+  "trials": [
+   {
+    "time": 1.6415692080000002,
+    "calls": 143,
+    "tokens": 6124,
+    "content": 5832,
+    "value": 730,
+    "rounds": 143,
+    "cap_calls": 131,
+    "solution": [
+     47,
+     20,
+     4,
+     7,
+     62,
+     11,
+     20,
+     0,
+     0,
+     10
+    ],
+    "method": "last",
+    "pass_id": 0
+   },
+   {
+    "time": 1.492804833,
+    "calls": 143,
+    "tokens": 6065,
+    "content": 5771,
+    "value": 730,
+    "rounds": 27,
+    "cap_calls": 133,
+    "solution": [
+     47,
+     20,
+     4,
+     7,
+     62,
+     11,
+     20,
+     0,
+     0,
+     10
+    ],
+    "method": "path",
+    "pass_id": 0
+   },
+   {
+    "time": 1.474884125,
+    "calls": 143,
+    "tokens": 6065,
+    "content": 5771,
+    "value": 730,
+    "rounds": 27,
+    "cap_calls": 133,
+    "solution": [
+     47,
+     20,
+     4,
+     7,
+     62,
+     11,
+     20,
+     0,
+     0,
+     10
+    ],
+    "method": "path",
+    "pass_id": 1
+   },
+   {
+    "time": 1.4213103340000002,
+    "calls": 143,
+    "tokens": 6124,
+    "content": 5832,
+    "value": 730,
+    "rounds": 143,
+    "cap_calls": 131,
+    "solution": [
+     47,
+     20,
+     4,
+     7,
+     62,
+     11,
+     20,
+     0,
+     0,
+     10
+    ],
+    "method": "last",
+    "pass_id": 1
+   }
+  ]
+ },
+ {
+  "i": 397,
+  "trials": [
+   {
+    "time": 0.883803875,
+    "calls": 76,
+    "tokens": 4038,
+    "content": 3929,
+    "value": 774,
+    "rounds": 76,
+    "cap_calls": 76,
+    "solution": [
+     27,
+     5,
+     5,
+     4,
+     0,
+     0,
+     0,
+     7,
+     2,
+     0
+    ],
+    "method": "last",
+    "pass_id": 0
+   },
+   {
+    "time": 0.8544616660000001,
+    "calls": 78,
+    "tokens": 4030,
+    "content": 3922,
+    "value": 774,
+    "rounds": 24,
+    "cap_calls": 71,
+    "solution": [
+     27,
+     5,
+     5,
+     4,
+     0,
+     0,
+     0,
+     7,
+     2,
+     0
+    ],
+    "method": "path",
+    "pass_id": 0
+   },
+   {
+    "time": 0.9425180420000001,
+    "calls": 78,
+    "tokens": 4030,
+    "content": 3922,
+    "value": 774,
+    "rounds": 24,
+    "cap_calls": 71,
+    "solution": [
+     27,
+     5,
+     5,
+     4,
+     0,
+     0,
+     0,
+     7,
+     2,
+     0
+    ],
+    "method": "path",
+    "pass_id": 1
+   },
+   {
+    "time": 0.9697097910000001,
+    "calls": 76,
+    "tokens": 4038,
+    "content": 3929,
+    "value": 774,
+    "rounds": 76,
+    "cap_calls": 76,
+    "solution": [
+     27,
+     5,
+     5,
+     4,
+     0,
+     0,
+     0,
+     7,
+     2,
+     0
+    ],
+    "method": "last",
+    "pass_id": 1
+   }
+  ]
+ },
+ {
+  "i": 409,
+  "trials": [
+   {
+    "time": 1.177393667,
+    "calls": 73,
+    "tokens": 3911,
+    "content": 3824,
+    "value": 943,
+    "rounds": 73,
+    "cap_calls": 70,
+    "solution": [
+     4,
+     1,
+     1,
+     6,
+     3,
+     0,
+     1,
+     0,
+     0,
+     0
+    ],
+    "method": "last",
+    "pass_id": 0
+   },
+   {
+    "time": 0.9161602080000001,
+    "calls": 72,
+    "tokens": 3838,
+    "content": 3754,
+    "value": 943,
+    "rounds": 14,
+    "cap_calls": 71,
+    "solution": [
+     4,
+     1,
+     1,
+     6,
+     3,
+     0,
+     1,
+     0,
+     0,
+     0
+    ],
+    "method": "path",
+    "pass_id": 0
+   },
+   {
+    "time": 1.2088720830000002,
+    "calls": 72,
+    "tokens": 3838,
+    "content": 3754,
+    "value": 943,
+    "rounds": 14,
+    "cap_calls": 71,
+    "solution": [
+     4,
+     1,
+     1,
+     6,
+     3,
+     0,
+     1,
+     0,
+     0,
+     0
+    ],
+    "method": "path",
+    "pass_id": 1
+   },
+   {
+    "time": 1.18980475,
+    "calls": 73,
+    "tokens": 3911,
+    "content": 3824,
+    "value": 943,
+    "rounds": 73,
+    "cap_calls": 70,
+    "solution": [
+     4,
+     1,
+     1,
+     6,
+     3,
+     0,
+     1,
+     0,
+     0,
+     0
+    ],
+    "method": "last",
+    "pass_id": 1
+   }
+  ]
+ },
+ {
+  "i": 421,
+  "trials": [
+   {
+    "time": 1.706943125,
+    "calls": 105,
+    "tokens": 7329,
+    "content": 7090,
+    "value": 799,
+    "rounds": 105,
+    "cap_calls": 104,
+    "solution": [
+     1,
+     3,
+     1,
+     9,
+     1,
+     14,
+     0,
+     0,
+     0,
+     14
+    ],
+    "method": "last",
+    "pass_id": 0
+   },
+   {
+    "time": 1.5822092090000002,
+    "calls": 101,
+    "tokens": 6983,
+    "content": 6751,
+    "value": 799,
+    "rounds": 45,
+    "cap_calls": 68,
+    "solution": [
+     1,
+     3,
+     1,
+     9,
+     1,
+     14,
+     0,
+     0,
+     0,
+     14
+    ],
+    "method": "path",
+    "pass_id": 0
+   },
+   {
+    "time": 2.197029584,
+    "calls": 101,
+    "tokens": 6983,
+    "content": 6751,
+    "value": 799,
+    "rounds": 45,
+    "cap_calls": 68,
+    "solution": [
+     1,
+     3,
+     1,
+     9,
+     1,
+     14,
+     0,
+     0,
+     0,
+     14
+    ],
+    "method": "path",
+    "pass_id": 1
+   },
+   {
+    "time": 1.7946406250000002,
+    "calls": 105,
+    "tokens": 7329,
+    "content": 7090,
+    "value": 799,
+    "rounds": 105,
+    "cap_calls": 104,
+    "solution": [
+     1,
+     3,
+     1,
+     9,
+     1,
+     14,
+     0,
+     0,
+     0,
+     14
+    ],
+    "method": "last",
+    "pass_id": 1
+   }
+  ]
+ },
+ {
+  "i": 433,
+  "trials": [
+   {
+    "time": 1.872929792,
+    "calls": 132,
+    "tokens": 7345,
+    "content": 7134,
+    "value": 685,
+    "rounds": 132,
+    "cap_calls": 110,
+    "solution": [
+     15,
+     7,
+     14,
+     40,
+     1,
+     2,
+     6,
+     9,
+     17,
+     3
+    ],
+    "method": "last",
+    "pass_id": 0
+   },
+   {
+    "time": 1.961405958,
+    "calls": 135,
+    "tokens": 7310,
+    "content": 7088,
+    "value": 685,
+    "rounds": 31,
+    "cap_calls": 110,
+    "solution": [
+     15,
+     7,
+     14,
+     40,
+     1,
+     2,
+     6,
+     9,
+     17,
+     3
+    ],
+    "method": "path",
+    "pass_id": 0
+   },
+   {
+    "time": 1.7242054580000001,
+    "calls": 135,
+    "tokens": 7310,
+    "content": 7088,
+    "value": 685,
+    "rounds": 31,
+    "cap_calls": 110,
+    "solution": [
+     15,
+     7,
+     14,
+     40,
+     1,
+     2,
+     6,
+     9,
+     17,
+     3
+    ],
+    "method": "path",
+    "pass_id": 1
+   },
+   {
+    "time": 1.6477807910000002,
+    "calls": 132,
+    "tokens": 7345,
+    "content": 7134,
+    "value": 685,
+    "rounds": 132,
+    "cap_calls": 110,
+    "solution": [
+     15,
+     7,
+     14,
+     40,
+     1,
+     2,
+     6,
+     9,
+     17,
+     3
+    ],
+    "method": "last",
+    "pass_id": 1
+   }
+  ]
+ },
+ {
+  "i": 445,
+  "trials": [
+   {
+    "time": 2.1469028750000003,
+    "calls": 139,
+    "tokens": 9766,
+    "content": 9661,
+    "value": 1170,
+    "rounds": 139,
+    "cap_calls": 125,
+    "solution": [
+     17,
+     12,
+     1,
+     6,
+     0,
+     0,
+     0,
+     11,
+     2,
+     8
+    ],
+    "method": "last",
+    "pass_id": 0
+   },
+   {
+    "time": 2.180744625,
+    "calls": 139,
+    "tokens": 9766,
+    "content": 9661,
+    "value": 1170,
+    "rounds": 38,
+    "cap_calls": 132,
+    "solution": [
+     17,
+     12,
+     1,
+     6,
+     0,
+     0,
+     0,
+     11,
+     2,
+     8
+    ],
+    "method": "path",
+    "pass_id": 0
+   },
+   {
+    "time": 2.2040967080000002,
+    "calls": 139,
+    "tokens": 9766,
+    "content": 9661,
+    "value": 1170,
+    "rounds": 38,
+    "cap_calls": 132,
+    "solution": [
+     17,
+     12,
+     1,
+     6,
+     0,
+     0,
+     0,
+     11,
+     2,
+     8
+    ],
+    "method": "path",
+    "pass_id": 1
+   },
+   {
+    "time": 2.3023682500000002,
+    "calls": 139,
+    "tokens": 9766,
+    "content": 9661,
+    "value": 1170,
+    "rounds": 139,
+    "cap_calls": 125,
+    "solution": [
+     17,
+     12,
+     1,
+     6,
+     0,
+     0,
+     0,
+     11,
+     2,
+     8
+    ],
+    "method": "last",
+    "pass_id": 1
+   }
+  ]
+ },
+ {
+  "i": 457,
+  "trials": [
+   {
+    "time": 1.113020625,
+    "calls": 79,
+    "tokens": 4781,
+    "content": 4648,
+    "value": 777,
+    "rounds": 79,
+    "cap_calls": 78,
+    "solution": [
+     5,
+     14,
+     20,
+     16,
+     0,
+     0,
+     7,
+     0,
+     9,
+     2
+    ],
+    "method": "last",
+    "pass_id": 0
+   },
+   {
+    "time": 0.9709061670000001,
+    "calls": 77,
+    "tokens": 4262,
+    "content": 4124,
+    "value": 777,
+    "rounds": 18,
+    "cap_calls": 61,
+    "solution": [
+     5,
+     14,
+     20,
+     16,
+     0,
+     0,
+     7,
+     0,
+     9,
+     2
+    ],
+    "method": "path",
+    "pass_id": 0
+   },
+   {
+    "time": 0.928683,
+    "calls": 77,
+    "tokens": 4262,
+    "content": 4124,
+    "value": 777,
+    "rounds": 18,
+    "cap_calls": 61,
+    "solution": [
+     5,
+     14,
+     20,
+     16,
+     0,
+     0,
+     7,
+     0,
+     9,
+     2
+    ],
+    "method": "path",
+    "pass_id": 1
+   },
+   {
+    "time": 1.0282795,
+    "calls": 79,
+    "tokens": 4781,
+    "content": 4648,
+    "value": 777,
+    "rounds": 79,
+    "cap_calls": 78,
+    "solution": [
+     5,
+     14,
+     20,
+     16,
+     0,
+     0,
+     7,
+     0,
+     9,
+     2
+    ],
+    "method": "last",
+    "pass_id": 1
+   }
+  ]
+ },
+ {
+  "i": 469,
+  "trials": [
+   {
+    "time": 1.487256917,
+    "calls": 111,
+    "tokens": 6833,
+    "content": 6623,
+    "value": 874,
+    "rounds": 111,
+    "cap_calls": 109,
+    "solution": [
+     4,
+     1,
+     23,
+     3,
+     0,
+     0,
+     8,
+     4,
+     4,
+     0
+    ],
+    "method": "last",
+    "pass_id": 0
+   },
+   {
+    "time": 1.647763958,
+    "calls": 114,
+    "tokens": 7027,
+    "content": 6825,
+    "value": 874,
+    "rounds": 25,
+    "cap_calls": 82,
+    "solution": [
+     4,
+     1,
+     23,
+     3,
+     0,
+     0,
+     8,
+     4,
+     4,
+     0
+    ],
+    "method": "path",
+    "pass_id": 0
+   },
+   {
+    "time": 1.6027885000000002,
+    "calls": 114,
+    "tokens": 7027,
+    "content": 6825,
+    "value": 874,
+    "rounds": 25,
+    "cap_calls": 82,
+    "solution": [
+     4,
+     1,
+     23,
+     3,
+     0,
+     0,
+     8,
+     4,
+     4,
+     0
+    ],
+    "method": "path",
+    "pass_id": 1
+   },
+   {
+    "time": 1.6249054170000001,
+    "calls": 111,
+    "tokens": 6833,
+    "content": 6623,
+    "value": 874,
+    "rounds": 111,
+    "cap_calls": 109,
+    "solution": [
+     4,
+     1,
+     23,
+     3,
+     0,
+     0,
+     8,
+     4,
+     4,
+     0
+    ],
+    "method": "last",
+    "pass_id": 1
+   }
+  ]
+ },
+ {
+  "i": 481,
+  "trials": [
+   {
+    "time": 2.099796458,
+    "calls": 147,
+    "tokens": 9078,
+    "content": 8895,
+    "value": 1060,
+    "rounds": 41,
+    "cap_calls": 147,
+    "solution": [
+     7,
+     14,
+     4,
+     0,
+     0,
+     8,
+     3,
+     14,
+     20,
+     0
+    ],
+    "method": "path",
+    "pass_id": 0
+   },
+   {
+    "time": 1.904895792,
+    "calls": 141,
+    "tokens": 8727,
+    "content": 8558,
+    "value": 1060,
+    "rounds": 141,
+    "cap_calls": 129,
+    "solution": [
+     7,
+     14,
+     4,
+     0,
+     0,
+     8,
+     3,
+     14,
+     20,
+     0
+    ],
+    "method": "last",
+    "pass_id": 0
+   },
+   {
+    "time": 1.9706630420000002,
+    "calls": 141,
+    "tokens": 8727,
+    "content": 8558,
+    "value": 1060,
+    "rounds": 141,
+    "cap_calls": 129,
+    "solution": [
+     7,
+     14,
+     4,
+     0,
+     0,
+     8,
+     3,
+     14,
+     20,
+     0
+    ],
+    "method": "last",
+    "pass_id": 1
+   },
+   {
+    "time": 2.068864125,
+    "calls": 147,
+    "tokens": 9078,
+    "content": 8895,
+    "value": 1060,
+    "rounds": 41,
+    "cap_calls": 147,
+    "solution": [
+     7,
+     14,
+     4,
+     0,
+     0,
+     8,
+     3,
+     14,
+     20,
+     0
+    ],
+    "method": "path",
+    "pass_id": 1
+   }
+  ]
+ },
+ {
+  "i": 493,
+  "trials": [
+   {
+    "time": 1.138973875,
+    "calls": 93,
+    "tokens": 4546,
+    "content": 4413,
+    "value": 611,
+    "rounds": 93,
+    "cap_calls": 88,
+    "solution": [
+     14,
+     18,
+     18,
+     20,
+     10,
+     4,
+     4,
+     13,
+     9,
+     23
+    ],
+    "method": "last",
+    "pass_id": 0
+   },
+   {
+    "time": 1.055397125,
+    "calls": 93,
+    "tokens": 4475,
+    "content": 4337,
+    "value": 611,
+    "rounds": 21,
+    "cap_calls": 89,
+    "solution": [
+     14,
+     18,
+     18,
+     20,
+     10,
+     4,
+     4,
+     13,
+     9,
+     23
+    ],
+    "method": "path",
+    "pass_id": 0
+   },
+   {
+    "time": 1.02158575,
+    "calls": 93,
+    "tokens": 4475,
+    "content": 4337,
+    "value": 611,
+    "rounds": 21,
+    "cap_calls": 89,
+    "solution": [
+     14,
+     18,
+     18,
+     20,
+     10,
+     4,
+     4,
+     13,
+     9,
+     23
+    ],
+    "method": "path",
+    "pass_id": 1
+   },
+   {
+    "time": 1.036146,
+    "calls": 93,
+    "tokens": 4546,
+    "content": 4413,
+    "value": 611,
+    "rounds": 93,
+    "cap_calls": 88,
+    "solution": [
+     14,
+     18,
+     18,
+     20,
+     10,
+     4,
+     4,
+     13,
+     9,
+     23
+    ],
+    "method": "last",
+    "pass_id": 1
+   }
+  ]
+ },
+ {
+  "i": 505,
+  "trials": [
+   {
+    "time": 2.8625460840000003,
+    "calls": 188,
+    "tokens": 13488,
+    "content": 13215,
+    "value": 905,
+    "rounds": 77,
+    "cap_calls": 100,
+    "solution": [
+     5,
+     1,
+     7,
+     26,
+     7,
+     8,
+     3,
+     9,
+     0,
+     0
+    ],
+    "method": "path",
+    "pass_id": 0
+   },
+   {
+    "time": 3.365993875,
+    "calls": 189,
+    "tokens": 13593,
+    "content": 13321,
+    "value": 905,
+    "rounds": 189,
+    "cap_calls": 167,
+    "solution": [
+     5,
+     1,
+     7,
+     26,
+     7,
+     8,
+     3,
+     9,
+     0,
+     0
+    ],
+    "method": "last",
+    "pass_id": 0
+   },
+   {
+    "time": 3.060441833,
+    "calls": 189,
+    "tokens": 13593,
+    "content": 13321,
+    "value": 905,
+    "rounds": 189,
+    "cap_calls": 167,
+    "solution": [
+     5,
+     1,
+     7,
+     26,
+     7,
+     8,
+     3,
+     9,
+     0,
+     0
+    ],
+    "method": "last",
+    "pass_id": 1
+   },
+   {
+    "time": 2.7658692080000002,
+    "calls": 188,
+    "tokens": 13488,
+    "content": 13215,
+    "value": 905,
+    "rounds": 77,
+    "cap_calls": 100,
+    "solution": [
+     5,
+     1,
+     7,
+     26,
+     7,
+     8,
+     3,
+     9,
+     0,
+     0
+    ],
+    "method": "path",
+    "pass_id": 1
+   }
+  ]
+ },
+ {
+  "i": 517,
+  "trials": [
+   {
+    "time": 0.8639821660000001,
+    "calls": 72,
+    "tokens": 4000,
+    "content": 3917,
+    "value": 809,
+    "rounds": 17,
+    "cap_calls": 47,
+    "solution": [
+     9,
+     3,
+     5,
+     30,
+     2,
+     0,
+     1,
+     0,
+     2,
+     0
+    ],
+    "method": "path",
+    "pass_id": 0
+   },
+   {
+    "time": 0.8020408330000001,
+    "calls": 67,
+    "tokens": 3741,
+    "content": 3666,
+    "value": 809,
+    "rounds": 67,
+    "cap_calls": 62,
+    "solution": [
+     9,
+     3,
+     5,
+     30,
+     2,
+     0,
+     1,
+     0,
+     2,
+     0
+    ],
+    "method": "last",
+    "pass_id": 0
+   },
+   {
+    "time": 0.7925292500000001,
+    "calls": 67,
+    "tokens": 3741,
+    "content": 3666,
+    "value": 809,
+    "rounds": 67,
+    "cap_calls": 62,
+    "solution": [
+     9,
+     3,
+     5,
+     30,
+     2,
+     0,
+     1,
+     0,
+     2,
+     0
+    ],
+    "method": "last",
+    "pass_id": 1
+   },
+   {
+    "time": 0.94570675,
+    "calls": 72,
+    "tokens": 4000,
+    "content": 3917,
+    "value": 809,
+    "rounds": 17,
+    "cap_calls": 47,
+    "solution": [
+     9,
+     3,
+     5,
+     30,
+     2,
+     0,
+     1,
+     0,
+     2,
+     0
+    ],
+    "method": "path",
+    "pass_id": 1
+   }
+  ]
+ },
+ {
+  "i": 529,
+  "trials": [
+   {
+    "time": 3.338680833,
+    "calls": 196,
+    "tokens": 15357,
+    "content": 15343,
+    "value": 975,
+    "rounds": 196,
+    "cap_calls": 177,
+    "solution": [
+     1,
+     9,
+     1,
+     0,
+     0,
+     12,
+     1,
+     10,
+     27,
+     0
+    ],
+    "method": "last",
+    "pass_id": 0
+   },
+   {
+    "time": 2.931533167,
+    "calls": 195,
+    "tokens": 14929,
+    "content": 14880,
+    "value": 975,
+    "rounds": 75,
+    "cap_calls": 86,
+    "solution": [
+     1,
+     9,
+     1,
+     0,
+     0,
+     12,
+     1,
+     10,
+     27,
+     0
+    ],
+    "method": "path",
+    "pass_id": 0
+   },
+   {
+    "time": 3.050704708,
+    "calls": 195,
+    "tokens": 14929,
+    "content": 14880,
+    "value": 975,
+    "rounds": 75,
+    "cap_calls": 86,
+    "solution": [
+     1,
+     9,
+     1,
+     0,
+     0,
+     12,
+     1,
+     10,
+     27,
+     0
+    ],
+    "method": "path",
+    "pass_id": 1
+   },
+   {
+    "time": 3.3264726660000004,
+    "calls": 196,
+    "tokens": 15357,
+    "content": 15343,
+    "value": 975,
+    "rounds": 196,
+    "cap_calls": 177,
+    "solution": [
+     1,
+     9,
+     1,
+     0,
+     0,
+     12,
+     1,
+     10,
+     27,
+     0
+    ],
+    "method": "last",
+    "pass_id": 1
+   }
+  ]
+ },
+ {
+  "i": 541,
+  "trials": [
+   {
+    "time": 1.2819655410000002,
+    "calls": 106,
+    "tokens": 6065,
+    "content": 5904,
+    "value": 1076,
+    "rounds": 106,
+    "cap_calls": 106,
+    "solution": [
+     7,
+     10,
+     7,
+     26,
+     7,
+     6,
+     0,
+     17,
+     0,
+     5
+    ],
+    "method": "last",
+    "pass_id": 0
+   },
+   {
+    "time": 1.327851417,
+    "calls": 106,
+    "tokens": 6053,
+    "content": 5891,
+    "value": 1076,
+    "rounds": 27,
+    "cap_calls": 98,
+    "solution": [
+     7,
+     10,
+     7,
+     26,
+     7,
+     6,
+     0,
+     17,
+     0,
+     5
+    ],
+    "method": "path",
+    "pass_id": 0
+   },
+   {
+    "time": 1.398873708,
+    "calls": 106,
+    "tokens": 6053,
+    "content": 5891,
+    "value": 1076,
+    "rounds": 27,
+    "cap_calls": 98,
+    "solution": [
+     7,
+     10,
+     7,
+     26,
+     7,
+     6,
+     0,
+     17,
+     0,
+     5
+    ],
+    "method": "path",
+    "pass_id": 1
+   },
+   {
+    "time": 1.33306725,
+    "calls": 106,
+    "tokens": 6065,
+    "content": 5904,
+    "value": 1076,
+    "rounds": 106,
+    "cap_calls": 106,
+    "solution": [
+     7,
+     10,
+     7,
+     26,
+     7,
+     6,
+     0,
+     17,
+     0,
+     5
+    ],
+    "method": "last",
+    "pass_id": 1
+   }
+  ]
+ },
+ {
+  "i": 553,
+  "trials": [
+   {
+    "time": 1.6685423330000002,
+    "calls": 122,
+    "tokens": 7548,
+    "content": 7311,
+    "value": 930,
+    "rounds": 122,
+    "cap_calls": 109,
+    "solution": [
+     1,
+     6,
+     2,
+     14,
+     2,
+     2,
+     3,
+     5,
+     0,
+     0
+    ],
+    "method": "last",
+    "pass_id": 0
+   },
+   {
+    "time": 1.7686825000000002,
+    "calls": 125,
+    "tokens": 7843,
+    "content": 7615,
+    "value": 930,
+    "rounds": 41,
+    "cap_calls": 113,
+    "solution": [
+     1,
+     6,
+     2,
+     14,
+     2,
+     2,
+     3,
+     5,
+     0,
+     0
+    ],
+    "method": "path",
+    "pass_id": 0
+   },
+   {
+    "time": 1.712035833,
+    "calls": 125,
+    "tokens": 7843,
+    "content": 7615,
+    "value": 930,
+    "rounds": 41,
+    "cap_calls": 113,
+    "solution": [
+     1,
+     6,
+     2,
+     14,
+     2,
+     2,
+     3,
+     5,
+     0,
+     0
+    ],
+    "method": "path",
+    "pass_id": 1
+   },
+   {
+    "time": 1.706473375,
+    "calls": 122,
+    "tokens": 7548,
+    "content": 7311,
+    "value": 930,
+    "rounds": 122,
+    "cap_calls": 109,
+    "solution": [
+     1,
+     6,
+     2,
+     14,
+     2,
+     2,
+     3,
+     5,
+     0,
+     0
+    ],
+    "method": "last",
+    "pass_id": 1
+   }
+  ]
+ },
+ {
+  "i": 565,
+  "trials": [
+   {
+    "time": 1.3031802080000001,
+    "calls": 103,
+    "tokens": 5696,
+    "content": 5471,
+    "value": 709,
+    "rounds": 31,
+    "cap_calls": 82,
+    "solution": [
+     39,
+     8,
+     4,
+     6,
+     9,
+     12,
+     7,
+     3,
+     0,
+     4
+    ],
+    "method": "path",
+    "pass_id": 0
+   },
+   {
+    "time": 1.307425458,
+    "calls": 105,
+    "tokens": 5849,
+    "content": 5622,
+    "value": 709,
+    "rounds": 105,
+    "cap_calls": 77,
+    "solution": [
+     39,
+     8,
+     4,
+     6,
+     9,
+     12,
+     7,
+     3,
+     0,
+     4
+    ],
+    "method": "last",
+    "pass_id": 0
+   },
+   {
+    "time": 1.2418310830000001,
+    "calls": 105,
+    "tokens": 5849,
+    "content": 5622,
+    "value": 709,
+    "rounds": 105,
+    "cap_calls": 77,
+    "solution": [
+     39,
+     8,
+     4,
+     6,
+     9,
+     12,
+     7,
+     3,
+     0,
+     4
+    ],
+    "method": "last",
+    "pass_id": 1
+   },
+   {
+    "time": 1.206503,
+    "calls": 103,
+    "tokens": 5696,
+    "content": 5471,
+    "value": 709,
+    "rounds": 31,
+    "cap_calls": 82,
+    "solution": [
+     39,
+     8,
+     4,
+     6,
+     9,
+     12,
+     7,
+     3,
+     0,
+     4
+    ],
+    "method": "path",
+    "pass_id": 1
+   }
+  ]
+ }
+]

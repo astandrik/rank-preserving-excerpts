@@ -1,0 +1,21 @@
+{
+ "queries": 300,
+ "top1_diff": 24,
+ "top10_diff": 290,
+ "0": {
+  "n": 140,
+  "area": 719569,
+  "rank_area": 306446,
+  "set": 4,
+  "order": 5,
+  "exact": 125
+ },
+ "1": {
+  "n": 140,
+  "area": 719569,
+  "rank_area": 427741,
+  "set": 46,
+  "order": 68,
+  "exact": 139
+ }
+}

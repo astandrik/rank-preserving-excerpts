@@ -1,0 +1,71 @@
+{
+ "n": 48,
+ "all": 8095,
+ "sumfull": 80154,
+ "minvol": 41847,
+ "methods": {
+  "path": {
+   "calls": 5260,
+   "rounds": 1514,
+   "tokens": 326994
+  },
+  "first": {
+   "calls": 5353,
+   "rounds": 5353,
+   "tokens": 336908
+  },
+  "last": {
+   "calls": 5248,
+   "rounds": 5248,
+   "tokens": 329039
+  },
+  "uniform": {
+   "calls": 6991,
+   "rounds": 1277,
+   "tokens": 493097
+  },
+  "cheapest": {
+   "calls": 7479,
+   "rounds": 4931,
+   "tokens": 552786
+  },
+  "width4": {
+   "calls": 5287,
+   "rounds": 1778,
+   "tokens": 327757
+  }
+ },
+ "D_opt": 5099,
+ "D_price": 5032,
+ "D_solo": 4769,
+ "D_interactions": 22,
+ "exactcount": 8,
+ "max_score": 31.47305428981781,
+ "lowout": 29.272433936595917,
+ "cap_probes": 4566,
+ "cap_passes": 35,
+ "max_round": 65,
+ "median_round": 28.0,
+ "equal_calls": 0,
+ "fraction_saved": {
+  "mean": 0.35014981123741534,
+  "p50": 0.3474475190839695,
+  "p95": 0.5950607416879795,
+  "min": 0.11111111111111116,
+  "max": 0.6463414634146342
+ },
+ "ratio_instance": {
+  "mean": 1.0326435189832572,
+  "p50": 1.0287179487179485,
+  "p95": 1.096351017042331,
+  "min": 1.0,
+  "max": 1.1416666666666666
+ },
+ "fees": {
+  "all_fees": 663680,
+  "oracle": 320724,
+  "path_fee": 333181,
+  "balanced_fee": 333605,
+  "balanced_calls": 5281
+ }
+}

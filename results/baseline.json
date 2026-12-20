@@ -1,0 +1,20 @@
+{
+  "nq": 494,
+  "pages": 500,
+  "queries_vectors": 13100,
+  "total_rels": 500,
+  "negative_row_max": 0,
+  "top11_changes": 0,
+  "largest_score_change": 3.2207398703576473e-07,
+  "ties10": 0,
+  "macro_recall1": 0.8805668016194332,
+  "hits1": 435,
+  "macro_recall5": 0.9558704453441296,
+  "hits5": 473,
+  "macro_recall10": 0.9670040485829959,
+  "hits10": 479,
+  "top10_rows": 131000,
+  "service_among_row_maxima": 15946,
+  "cases": 4940,
+  "scorefile_sha256": "b61743f9f0d06aae28bb709fb009f499a3b45874665edf0ba93c7bb7e67dce39"
+}

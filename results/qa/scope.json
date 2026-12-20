@@ -1,0 +1,25 @@
+{
+ "first": {
+  "n": 48,
+  "unique_doc_position": 7787,
+  "unique_ids": 7781,
+  "duplicate_score_inputs_within_query": 3,
+  "counts": 8095,
+  "full": 480,
+  "max_units": 13,
+  "feasible": 22
+ },
+ "second": {
+  "n": 48,
+  "unique_doc_position": 8748,
+  "unique_ids": 8744,
+  "duplicate_score_inputs_within_query": 3,
+  "counts": 9406,
+  "full": 480,
+  "max_units": 15,
+  "feasible": 26
+ },
+ "span_alignment": 576,
+ "max_units": 15,
+ "reader_gold_available": 575
+}

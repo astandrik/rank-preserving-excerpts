@@ -1,0 +1,38 @@
+{
+  "retrieve": {
+    "repo": "lightonai/answerai-colbert-small-v1-onnx",
+    "rev": "8a08e612a35e9cd6c29a2c6de2e633c933439cc2",
+    "files": {
+      "model.onnx": [
+        133253426,
+        "bc5937870801199e70c0bcb833ab98a1bd722f6949d63f46e5a67c41e0442557"
+      ],
+      "onnx_config.json": [
+        793,
+        "aff1ea7d774a4f163cb0d8618754ac0cee8d0e7b"
+      ],
+      "tokenizer.json": [
+        711758,
+        "fe9d3c4835d85e48374238aac326dc362bcec8f4"
+      ]
+    }
+  },
+  "read": {
+    "repo": "Xenova/distilbert-base-cased-distilled-squad",
+    "rev": "bdbb0a5e9c617c3c7ea9f3cbaf2be3ad871bcd7d",
+    "files": {
+      "config.json": [
+        569,
+        "2387b050de5b84977857409eff2dd504974ba1e1"
+      ],
+      "onnx/model.onnx": [
+        260905268,
+        "02086cd2f9c4d720b1ace2861ff1b6785bf4d2b58aa7c6896a5a08c37c527d62"
+      ],
+      "tokenizer.json": [
+        668923,
+        "fa2bcd3f728c1ea04d60ee761a0773a6b6aa9324"
+      ]
+    }
+  }
+}

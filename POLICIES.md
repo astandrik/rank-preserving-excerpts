@@ -1,0 +1,7 @@
+# Exploratory protection policies
+
+These hypotheses were chosen after evaluating shortest crops and unmodified first documents. All principal policies use scores, candidate order, unit boundaries and position data only. No annotated group participates in choosing the window. Compare the observed retained cell count and coverage; do not infer a generalization guarantee or a same-budget improvement from unequal sizes.
+
+For text preserve either the single highest-scoring non-title unit or the best adjacent pair (untruncated group or its encoded part) in the first three documents, or in all ten. Controls use the first or longest available non-title unit. Also try preserving the best content unit in ranks 2–5 after leaving rank 1 unchanged. When available, enforce complete sentence boundaries too. For images test best individual half-side and quarter-side windows as mandatory supports, allowing the selected crop to expand. Use centered half-side as a comparison. Test full top prefixes 1, 2, 3 and 5 for both modalities.
+
+A second set of controls imposes per-document floors in the optimization. Preserve 80%, 90%, 95%, 99% or 100% of each document's original score margin above the unchanged challenger, or beat the original next full document independently. These are different objectives from the rank-only experiment. For all policies verify exact membership and order by fresh inner reductions at the selected positions. Hindsight diagnostic for images chooses the most complete hits among equal global minima for grade-2 and all judged groups separately.

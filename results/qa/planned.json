@@ -1,0 +1,14 @@
+{
+ "queries": 576,
+ "feasible": 307,
+ "thresholds": {
+  "40": 49,
+  "50": 170,
+  "60": 307,
+  "70": 477,
+  "80": 559
+ },
+ "unique_pairs": 15320,
+ "diagnostics": "600 brute checks",
+ "hash": "3ee4cd8d558cb358874b4c780b9e5bfd5f02940e1bfc5b90d739eafaf80f078c"
+}

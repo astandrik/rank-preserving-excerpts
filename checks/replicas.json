@@ -1,0 +1,88 @@
+{
+  "v2": {
+    "repo": "robro612/scifact_colbertv2",
+    "rev": "9e16164d3d352e06a05a143dfe91e1c6aeebb1da",
+    "files": {
+      "doc_ids.npy": [
+        186716,
+        "7ec7f980b9222aefb28f8a40168b68034e4d5eb51a4b7b5d350f0e3cb68a6aa4"
+      ],
+      "doclens.npy": [
+        20860,
+        "c4210413ccfb5a4902434c40db770c006320b940c6ba6702349e8397064a8c58"
+      ],
+      "documents.npy": [
+        208801920,
+        "9ad5469063bd39b00f060a0ac5ee1cb4396ebe9b42af164551b15c57b0c3982e"
+      ],
+      "gt_top100.tsv": [
+        639372,
+        "6d45990e17344191b6943a5347eb6657c0b7aaee"
+      ],
+      "qrels.test.tsv": [
+        5702,
+        "5f6c409ad89ea9cccb998c4d11120b7700c11915"
+      ],
+      "queries.npy": [
+        4915328,
+        "7cd2b6bdb829d7299677b2dedcd263b6ecf5ad3224eceddfcbbafcbe08fa4d5f"
+      ],
+      "queries_ids.npy": [
+        4928,
+        "5fe31500eee1e214e318d00506f2e95867a513ac25ee328c5ba726cb968f4f8f"
+      ],
+      "query_lens.npy": [
+        1328,
+        "c7f830627ccd39f7987d8c435950860708a9190a04be25d4a488b0a6e698adeb"
+      ],
+      "token_ids.npy": [
+        3262656,
+        "e236c9c83aee2908f06a3408d2d06fbbc266934e4b002a42a868d93b7e1cffd2"
+      ]
+    },
+    "original_limit": 180
+  },
+  "bge": {
+    "repo": "robro612/scifact_bge_small_colbert_contrastive",
+    "rev": "0d2586f4c2035eb56f2e51c512339327bb8c6979",
+    "files": {
+      "doc_ids.npy": [
+        186716,
+        "7ec7f980b9222aefb28f8a40168b68034e4d5eb51a4b7b5d350f0e3cb68a6aa4"
+      ],
+      "doclens.npy": [
+        20860,
+        "e35e3dc2695c01ecf341632cf00967873ec25fc3286b34a8eeac3c81a8d29edc"
+      ],
+      "documents.npy": [
+        311980928,
+        "e113b1aa140b20f0e5059ea9654610e48aedccab1fca8df0d7530c4a43e6a8ec"
+      ],
+      "gt_top100.tsv": [
+        640038,
+        "aba871a0f24e50167c8f759d6afcd96e142e095c"
+      ],
+      "qrels.test.tsv": [
+        5702,
+        "5f6c409ad89ea9cccb998c4d11120b7700c11915"
+      ],
+      "queries.npy": [
+        4915328,
+        "01084b4347fcb9923bd1e63671fa8683d4270dbfca11a0d94da3b211cbd94e50"
+      ],
+      "queries_ids.npy": [
+        4928,
+        "5fe31500eee1e214e318d00506f2e95867a513ac25ee328c5ba726cb968f4f8f"
+      ],
+      "query_lens.npy": [
+        1328,
+        "c7f830627ccd39f7987d8c435950860708a9190a04be25d4a488b0a6e698adeb"
+      ],
+      "token_ids.npy": [
+        4874828,
+        "c0e1077cf338415224f411779eea1b9fc784ea0af81a3267ae7547b1022400b6"
+      ]
+    },
+    "original_limit": 300
+  }
+}

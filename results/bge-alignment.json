@@ -1,0 +1,9 @@
+{
+ "matched": 5183,
+ "n_docs": 5183,
+ "dev": 300,
+ "qrels": 339,
+ "with_gold": 209,
+ "aligned": 209,
+ "visible": 147
+}

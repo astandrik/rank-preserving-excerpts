@@ -1,0 +1,30 @@
+cff-version: 1.2.0
+message: "Cite this software release for the solver, numerical experiments and certificate checks. Cite the linked preprint for the theorems."
+type: software
+title: "Sharp Probe Bounds for Rank-Preserving Excerpts in Multi-Vector Search — verification software and numerical results"
+authors:
+  - family-names: Standrik
+    given-names: Anton
+    orcid: "https://orcid.org/0009-0004-3091-4951"
+version: "1.0.0"
+date-released: "2026-12-20"
+doi: "10.5281/zenodo.25442718"
+repository-code: "https://github.com/astandrik/rank-preserving-excerpts"
+license: MIT
+keywords:
+  - multi-vector search
+  - rank preservation
+  - explorable uncertainty
+  - exact algorithms
+  - information retrieval
+references:
+  - type: article
+    title: "Sharp Probe Bounds for Rank-Preserving Excerpts in Multi-Vector Search"
+    authors:
+      - family-names: Standrik
+        given-names: Anton
+        orcid: "https://orcid.org/0009-0004-3091-4951"
+    year: 2026
+    date-published: "2026-12-20"
+    doi: "10.83249/xhmg-v712"
+    url: "https://www.alphaxiv.org/abs/2612.rank-preserving-excerpts"

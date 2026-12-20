@@ -1,0 +1,26 @@
+{
+ "repo": "WenxingZhu/vidore_v3_computer_science_embedding",
+ "rev": "0e47796f5323636409a8bfc0fa5e675db6dc57e0",
+ "files": {
+  "corpus/processed_test-00000-of-00002.parquet": [
+   334837060,
+   "feee2e3b4b5a786a8414e60d1c6cc431736936f61a9aa446d43c0cc55e182813"
+  ],
+  "corpus/processed_test-00001-of-00002.parquet": [
+   390326293,
+   "11681f1d624bf3eea9945199195e3ca4db88c0b4132ce8f7d2080b6ca8bdf421"
+  ],
+  "documents_metadata/test-00000-of-00001.parquet": [
+   5646,
+   "f86f8a0e2ecf6e1ba76965d684ec8798cbb7560b34c5308f16256c53c65b3377"
+  ],
+  "qrels/test-00000-of-00001.parquet": [
+   63107,
+   "338306ef0bc1f3d40f1a4cdfe56aaefa04f512e8d003da88a28c423c7d0514ad"
+  ],
+  "queries/processed_test-00000-of-00001.parquet": [
+   10826702,
+   "f701667b2a798db023be045f9060a242ce0b5e8979a2cc41a3e19e88cf1137c3"
+  ]
+ }
+}

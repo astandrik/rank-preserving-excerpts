@@ -1,0 +1,13 @@
+# Rank-preserving crop protocol
+
+Use every query and its original first 10 IDs under the stated fixed-embedding MaxSim. Only shorten these ten documents, leaving all other scores untouched. The only competitor that matters is page/document 11, with the original ID tie-break. A crop is a nonempty aligned rectangle (InfoVQA), or a nonempty contiguous interval of retained lexical vector positions (SciFact). The four prefix plus seven suffix image prompt tokens and the [CLS], document marker and [SEP] text tokens are always available for this experiment. The earlier fixed-length text experiment deliberately evaluated *all* tokens as positions. These two text protocols are distinct.
+
+Measure the minimum total number of retained visual cells or content-token positions under three requirements.
+
+1. Same ten document IDs, in any order. Among equal area per-document minima choose the highest score then lexicographically first rectangle.
+2. Same ordered top ten. Dynamic program over every possible crop. Minimize total area. Break equal total cost in favor of the smallest boundary score, then earliest coordinate. Compare against a naive independent recomputation including document ID ties. The scalar maximum at a given area is not a sufficient DP state.
+3. All ten original scores exactly. Choose minimum area then the earliest placement. This is the strongest of the three. A single crop can be recomputed from frozen positions, not by re-encoding text or pixels.
+
+For SciFact, additionally test titles and sentence-aligned crops, counting the encoded prefix of a truncated last sentence as an available unit. Gold labels are separate. First require exact agreement of the retained token-ID sequence with the released vectors for every document. Restrict evaluation of evidence retention to retrieved positive query-document pairs with at least one *fully present* human rationale before cropping. A hit requires covering every encoded lexical position of all sentences of any one annotated group. Also report the count of complete missed groups that could have been recovered among equally short single-document crops; for the jointly ordered case compare a hindsight run requiring all available gold evidence per relevant document (one complete rationale per document suffices) at minimum total length. Labels do not enter the principal rank-only optimizers. Region labels are absent from InfoVQA.
+
+All score ties compare page order by ascending positional corpus ID. Whole-corpus scores, reservation of special tokens and the stored document ordering are fixed. Do not interpret a proof about ranks on frozen embeddings as preservation of a textual answer, RAG accuracy, pixel evidence, or a saving in the tokenizer of a downstream LLM.

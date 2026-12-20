@@ -1,0 +1,3 @@
+# Content-only control after inspecting results
+
+Rebuild the full reference ranking after removing all document-side prompt/special vectors. Repeat the exact crop experiment on the primary SciFact matrices and the visual English ViDoRe V3 subset. A further text-only control also excludes query vectors with [CLS], query marker, [SEP], mask or padding IDs. All input embeddings remain contextual and frozen. Reconfirm that scores using all vectors match the previous runs before comparing content-only rankings. All eligibility sets are recomputed after reranking. Keep strict inclusion, fixed tie rules and no changes to labels.

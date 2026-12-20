@@ -1,0 +1,1 @@
+onnxruntime==1.23.2 --hash=sha256:b8f029a6b98d3cf5be564d52802bb50a8489ab73409fa9db0bf583eabb7c2321

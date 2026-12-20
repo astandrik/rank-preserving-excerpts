@@ -1,0 +1,17 @@
+{
+ "trimmed": 79,
+ "question_trim": 1,
+ "reader_trim": 0,
+ "source_top1": 514,
+ "source_top10": 569,
+ "source_visible": 575,
+ "ordered_hash": "1b525dc894de1ce4d0b6a135edd65972f5655b6b37b3288917620ebbd2cf7bef",
+ "reader_context_sum": 988033,
+ "n_questions": 576,
+ "items": 2067,
+ "n_tokens": 328741,
+ "scores_shape": [
+  576,
+  2067
+ ]
+}

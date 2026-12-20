@@ -1,0 +1,20 @@
+{
+ "n_full": 2067,
+ "distinct_full": 2067,
+ "counterexample": [
+  1,
+  0
+ ],
+ "first": {
+  "proper": 8095,
+  "repeated_excluding_known": 3,
+  "proper_matching_full": 0,
+  "additive_limit": 6
+ },
+ "second": {
+  "proper": 9406,
+  "repeated_excluding_known": 3,
+  "proper_matching_full": 0,
+  "additive_limit": 6
+ }
+}
